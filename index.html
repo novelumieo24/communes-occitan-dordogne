@@ -749,23 +749,6 @@ body.touch .foot .cr .srcbtn,body.touch .foot .cr .infolinks button,body.touch .
 .donbtn:hover{background:var(--plum);color:#fff!important}
 /* dé « commune au hasard » retiré (Nicolas, 25/11/2026) */
 #rndBtn,.hbonus{display:none!important}
-/* Visite guidée et astuces (bulles avec flèche) */
-#coach{position:fixed;z-index:95;width:min(320px,calc(100vw - 24px));background:var(--slate);color:#fff;border-radius:14px;padding:14px 16px 12px;box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:15px;line-height:1.42;animation:coachIn .25s ease}
-#coach[hidden],#coachSpot[hidden]{display:none!important}
-#coach b{color:var(--lime)}
-#coach .cstep{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#AEB4BB;margin-bottom:4px}
-#coach .cacts{display:flex;gap:8px;align-items:center;margin-top:12px}
-#coach .cnext{margin-left:auto;border:0;border-radius:9px;background:var(--lime);color:var(--slate);font-weight:800;font-size:14.5px;padding:0 16px;height:38px;cursor:pointer}
-#coach .cskip{border:0;background:none;color:#C9CED3;font-size:14px;font-weight:700;padding:0 4px;height:38px;cursor:pointer;text-decoration:underline}
-#coach .carr{position:absolute;width:14px;height:14px;background:var(--slate);transform:rotate(45deg);border-radius:2px}
-#coach.below .carr{top:-6px}#coach.above .carr{bottom:-6px}
-#coachSpot{position:fixed;z-index:94;pointer-events:none;border-radius:12px;border:3px solid var(--lime);transition:left .25s,top .25s,width .25s,height .25s}
-#coachSpot.dim{box-shadow:0 0 0 9999px rgba(37,42,50,.5)}
-#coachSpot.pulse::after{content:"";position:absolute;inset:-3px;border-radius:inherit;animation:coachPulse 1.6s ease-out infinite}
-@keyframes coachIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes coachPulse{0%{box-shadow:0 0 0 0 rgba(203,208,93,.75)}100%{box-shadow:0 0 0 14px rgba(203,208,93,0)}}
-@media (prefers-reduced-motion:reduce){#coach,#coachSpot.pulse::after{animation:none}#coachSpot{transition:none}}
-.htour{display:block;margin:12px auto 0;font-weight:800}
 </style>
 <div class="demo" data-t="demo" data-tg="Bas de page" data-tl="Bandeau « maquette »">MAQUETTE · données non relues</div>
 
@@ -807,7 +790,7 @@ body.touch .foot .cr .srcbtn,body.touch .foot .cr .infolinks button,body.touch .
   </div></section>
   <section id="info" class="infopage" aria-labelledby="it"><div class="wrap">
     <button class="ghost back" id="infoBack">← Revenir à la carte</button>
-    <div id="infoUsage"><h2 id="it">Comment utiliser la carte</h2><p><button class="ghost" id="usTour" type="button">▶ Revoir la visite guidée (20 secondes)</button></p><h3>Écouter le nom d’une commune</h3><p>Cliquez sur une commune : sa vignette s’ouvre à droite et vous entendez son nom en occitan, enregistré par une personne du pays. Le gros bouton « Escotar · Écouter » le fait réentendre. Un clic ailleurs sur la carte, ou sur ✕, referme la vignette et ramène à toute la Dordogne.</p>
+    <div id="infoUsage"><h2 id="it">Comment utiliser la carte</h2><h3>Écouter le nom d’une commune</h3><p>Cliquez sur une commune : sa vignette s’ouvre à droite et vous entendez son nom en occitan, enregistré par une personne du pays. Le gros bouton « Escotar · Écouter » le fait réentendre. Un clic ailleurs sur la carte, ou sur ✕, referme la vignette et ramène à toute la Dordogne.</p>
 <h3>Lire la fiche du nom</h3><p>« Fiche complète » ouvre l’histoire du nom tirée du <i>Dictionnaire toponymique des communes de Dordogne</i> : formes anciennes (comment le nom était écrit dans les vieux documents), hypothèses des auteurs et explication.</p>
 <h3>Chercher une commune</h3><p>Tapez le nom dans la case en haut, en français ou en occitan, avec ou sans accents : « peiregòrd », « sarlat », « brageirac »… Choisissez une proposition avec la souris ou les flèches du clavier puis Entrée.</p>
 <h3>Français ou occitan</h3><p>Le bouton « Français / Occitan » change la langue des noms sur la carte, du titre et des listes.</p>
@@ -941,7 +924,6 @@ body.touch .foot .cr .srcbtn,body.touch .foot .cr .infolinks button,body.touch .
   </ol>
   <p class="hbonus">Envie de découvrir ? Le bouton <span class="hdice" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span> fait entendre une commune au hasard.</p>
   <button class="play hgo" id="hGo">C’est parti</button>
-  <button class="hlink htour" id="hTour" type="button">▶ Voir comment ça marche (20 secondes)</button>
   <button class="hlink" id="hMore">Tout savoir sur la carte</button>
   <button class="hlink" id="hAbout" type="button">Pourquoi l’origine des noms ?</button>
   <p class="donhelp-t" data-donwrap hidden>♡ Soutenez cette initiative : <a class="donhelp" data-don target="_blank" rel="noopener" hidden>faites un don</a></p>
@@ -1792,64 +1774,6 @@ $("#hMore").onclick=()=>{$("#hGo").click(); openInfo("usage")};
 $("#infoBack").onclick=()=>showMap();
 $("#helpAgain").onclick=()=>{toggleLayers(false); openHelp()};
 if(!location.hash) openHelp(); // la fenêtre de bienvenue à chaque ouverture
-
-/* ---------- Visite guidée (3 bulles) et astuces au bon moment ----------
-   La visite : proposée dans la fenêtre de bienvenue, « Passer » à tout moment, revoir depuis « Comment utiliser la carte ».
-   Les astuces : chacune une seule fois par appareil (localStorage noms.astuces), jamais pendant la visite. */
-const coach=document.createElement("div"); coach.id="coach"; coach.setAttribute("role","dialog"); coach.setAttribute("aria-label","Aide"); coach.hidden=true;
-const spot=document.createElement("div"); spot.id="coachSpot"; spot.hidden=true; document.body.append(spot,coach);
-const CO={tgt:null,tour:false,raf:0,end:null};
-const tch=()=>document.body.classList.contains("touch");
-const astuces=()=>{try{return JSON.parse(localStorage.getItem("noms.astuces")||"{}")}catch(e){return {}}};
-const astuceVue=k=>!!astuces()[k];
-const astuceNote=k=>{try{const o=astuces(); o[k]=1; localStorage.setItem("noms.astuces",JSON.stringify(o))}catch(e){}};
-function rectOf(t){const v=typeof t==="function"?t():t; if(!v) return null; if(v.getBoundingClientRect){if(!v.isConnected||!v.getClientRects().length) return null; return v.getBoundingClientRect()} return v}
-function coachPlace(){
-  const r=rectOf(CO.tgt); if(!r){coachOff(); return}
-  const vw=innerWidth, vh=innerHeight, pad=6;
-  spot.style.left=(r.left-pad)+"px"; spot.style.top=(r.top-pad)+"px"; spot.style.width=(r.width+2*pad)+"px"; spot.style.height=(r.height+2*pad)+"px";
-  const w=coach.offsetWidth, h=coach.offsetHeight, cx=r.left+r.width/2;
-  const below=vh-r.bottom-pad>=h+18 || r.top-pad<h+18&&vh-r.bottom>r.top;
-  const top=below?Math.min(r.bottom+pad+12,vh-h-8):Math.max(8,r.top-pad-12-h);
-  const left=Math.max(12,Math.min(vw-w-12,cx-w/2));
-  coach.style.left=left+"px"; coach.style.top=top+"px"; coach.classList.toggle("below",below); coach.classList.toggle("above",!below);
-  const a=coach.querySelector(".carr"); if(a) a.style.left=Math.max(14,Math.min(w-28,cx-left-7))+"px";
-  CO.raf=requestAnimationFrame(coachPlace)}
-function coachShow(tgt,html,{step="",next="Compris",skip="",dim=false,pulse=false,onNext=null,onSkip=null}={}){
-  cancelAnimationFrame(CO.raf); CO.tgt=tgt;
-  coach.innerHTML=`<span class="carr"></span>${step?`<div class="cstep">${step}</div>`:""}<div>${html}</div><div class="cacts">${skip?`<button class="cskip" type="button">${skip}</button>`:""}<button class="cnext" type="button">${next}</button></div>`;
-  spot.className=(dim?"dim ":"")+(pulse?"pulse":""); spot.hidden=false; coach.hidden=false;
-  coach.querySelector(".cnext").onclick=()=>{onNext?onNext():coachOff()};
-  const sk=coach.querySelector(".cskip"); if(sk) sk.onclick=()=>{onSkip?onSkip():coachOff()};
-  CO.raf=requestAnimationFrame(coachPlace);
-  if(!tch()&&CO.tour) setTimeout(()=>coach.querySelector(".cnext")&&coach.querySelector(".cnext").focus({preventScroll:true}),60)}
-function coachOff(){cancelAnimationFrame(CO.raf); coach.hidden=true; spot.hidden=true; CO.tgt=null; if(CO.tour){CO.tour=false; astuceNote("visite")}}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!coach.hidden) coachOff()});
-/* commune de démonstration : Périgueux si possible (nom, fiche et son) */
-function demoCom(){const ok=it=>it&&it.f&&it.layer&&it.snd&&it.snd.length; return [byId[Object.keys(byId).find(k=>byId[k].p.fr==="Périgueux")]].concat(items).find(ok)||items.find(it=>it.f&&it.layer)}
-function startTour(){
-  help.hidden=true; try{localStorage.setItem("noms.vu","1")}catch(e){} if(sel) closeCardQuiet(); if(typeof toggleLayers==="function") toggleLayers(false);
-  CO.tour=true; const d=demoCom(), skip="Passer", end=()=>coachOff();
-  const s3=()=>{choose(d,true,false); setTimeout(()=>{if(!CO.tour) return; coachShow(()=>card.querySelector(".bigplay")||card.querySelector(".row")||card,
-      `<b>Écoutez son nom</b> en occitan avec ce bouton. Puis « Fiche complète » vous raconte <b>l’origine du nom</b>.`,
-      {step:"3 / 3",next:"C’est compris !",dim:true,onNext:end})},950)};
-  const s2=()=>coachShow(()=>{if(!d.layer) return null; const p=map.latLngToContainerPoint(d.layer.getBounds().getCenter()), m=$("#map").getBoundingClientRect(); return {left:m.left+p.x-26,top:m.top+p.y-26,width:52,height:52,right:m.left+p.x+26,bottom:m.top+p.y+26}},
-      `<b>Ou ${tch()?"touchez":"cliquez sur"} une commune</b> directement sur la carte.`,{step:"2 / 3",next:"Suivant",skip,dim:true,pulse:true,onNext:s3,onSkip:end});
-  coachShow($("#q"),`<b>Cherchez votre commune</b> : tapez son nom ici, en français ou en occitan. Ça marche aussi avec un lieu-dit ou votre rue.`,
-      {step:"1 / 3",next:"Suivant",skip,dim:true,onNext:s2,onSkip:end})}
-$("#hTour").onclick=startTour; $("#usTour").onclick=()=>{$("#infoBack").click(); setTimeout(startTour,200)};
-/* astuce 1 : la case de recherche, à la première visite, quand on ferme la bienvenue */
-const hGo0=$("#hGo").onclick; $("#hGo").onclick=e=>{hGo0(e); if(!CO.tour&&!astuceVue("q")&&!astuceVue("visite")) setTimeout(()=>{if(sel||!help.hidden||CO.tour||document.body.classList.contains("pageview")) return; astuceNote("q");
-  coachShow($("#q"),`<b>Commencez ici :</b> tapez le nom de votre commune.`,{pulse:true})},500)};
-$("#q").addEventListener("input",()=>{if(!CO.tour&&!coach.hidden&&CO.tgt===$("#q")) coachOff()});
-/* astuces 2 et 3 : dans la vignette, au bon moment */
-let nbCom=0; const choose0=choose;
-choose=function(it,...a){if(!CO.tour&&!coach.hidden) coachOff(); const r=choose0(it,...a); if(CO.tour) return r; nbCom++;
-  const quand=(k,sel2,txt,min)=>{if(astuceVue(k)||nbCom<min) return false; setTimeout(()=>{const b=card.querySelector(sel2); if(!b||CO.tour||!coach.hidden||!card.classList.contains("on")||fullOpen()) return; astuceNote(k);
-    b.scrollIntoView({block:"nearest"}); coachShow(b,txt,{pulse:true})},1400); return true};
-  quand("fiche","[data-more]",`<b>L’histoire du nom est ici :</b> anciennes façons de l’écrire et explication du dictionnaire.`,1)
-  || quand("liste","[data-list]",`<b>Découvrez aussi</b> les lieux-dits et les rues de la commune en occitan.`,3);
-  return r};
 const bt=$("#bigTxt"); let big=null; try{big=localStorage.getItem("noms.big")}catch(e){}
 if(big) {document.body.classList.add("big"); bt.checked=true}
 bt.onchange=()=>{document.body.classList.toggle("big",bt.checked); try{localStorage.setItem("noms.big",bt.checked?"1":"")}catch(e){}};
