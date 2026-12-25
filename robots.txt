@@ -1,2 +1,6 @@
+# Aperçu des liens partagés
+User-agent: facebookexternalhit
+Allow: /
+
 User-agent: *
 Disallow: /
