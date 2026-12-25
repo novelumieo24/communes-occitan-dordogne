@@ -1,5 +1,5 @@
 // Noms occitans des communes de Dordogne : fonctionnement hors connexion
-const V="noms-20261224171142";
+const V="noms-20261225213007";
 const BASE=["./", "index.html", "data.json", "communes.geojson", "dep.json", "cle.json", "modifications.json", "manifest.json", "img/icone-192.png", "img/favicon-32.png", "img/dordonha.png", "img/novelum.png", "img/panneau-grignols.jpg", "img/panneau-roque-gageac.jpg", "img/lieu-dit-las-servas.jpg", "img/place-coderc.jpg", "vendor/montserrat.css", "vendor/leaflet/leaflet.min.css", "vendor/leaflet/leaflet.min.js", "vendor/fonts/montserrat-400-normal-latin.woff2", "vendor/fonts/montserrat-500-italic-latin.woff2", "vendor/fonts/montserrat-500-normal-latin.woff2", "vendor/fonts/montserrat-600-italic-latin.woff2", "vendor/fonts/montserrat-600-normal-latin.woff2", "vendor/fonts/montserrat-700-normal-latin.woff2", "vendor/fonts/montserrat-800-normal-latin.woff2", "acces.json", "data.gz.json"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
