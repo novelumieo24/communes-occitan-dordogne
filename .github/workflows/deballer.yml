@@ -1,0 +1,28 @@
+name: Deballer les liens de partage
+on:
+  push:
+    paths: ["a-deballer-*.zip"]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  deballer:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Deballer
+        run: |
+          set -e
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+          cd site
+          for z in a-deballer-*.zip; do
+            [ -e "$z" ] || exit 0
+            unzip -qo "$z" 'p/*'
+            git rm -q "$z"
+          done
+          git add p
+          git -c user.name="Carte Novelum" -c user.email="actions@users.noreply.github.com" commit -qm "Liens de partage par commune"
+          git push -q
+      - name: Mettre la carte a jour
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true
