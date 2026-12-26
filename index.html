@@ -392,6 +392,8 @@ body.admin #card{top:calc(var(--hh,68px) + 52px)}
 .disc.cut{max-height:9.9em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
 .refbtn{display:inline-flex;margin-top:12px;height:auto;min-height:44px;padding-top:9px;padding-bottom:9px;font-size:14px;line-height:1.3;text-align:left}
 .more{border:0;background:none;color:var(--plum);font-weight:800;padding:6px 0;font-size:13.5px}
+/* le nom occitan en gras, sous l’histoire du nom */
+.nomf{margin:12px 0 16px;font-size:15px;line-height:1.35;color:var(--ink,#252A32)}.nomf b{font-weight:800;font-size:19px}
 .src{margin-top:34px;padding:16px 18px;background:var(--bg);border-radius:10px;font-size:13px;color:var(--muted);line-height:1.55}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;background:var(--lime);color:var(--slate);border-radius:6px;padding:4px 9px;text-transform:uppercase;letter-spacing:.06em}
 
@@ -1141,7 +1143,8 @@ body.fiche-pg .tools,body.fiche-pg #layers,body.fiche-pg .foot,body.fiche-pg #ca
 .hiring .hn{position:absolute;left:0;bottom:36px;transform:translateX(-50%);display:block;width:max-content;max-width:230px;padding:6px 12px 7px;border-radius:9px;background:var(--slate);color:#fff;text-align:center;line-height:1.2;box-shadow:0 3px 12px rgba(20,24,30,.35)}
 .hiring .hn em{display:block;font-style:normal;font-weight:800;font-size:15.5px}.hiring .hn small{display:block;font-weight:500;font-size:13px;color:#DDE1E5}.hiring .hn small:empty{display:none}
 .hiring .hn:after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--slate)}
-.hiring u{display:none}.hiring.rond i,.hiring.rond .hn{display:none}.hiring.rond u{display:block;position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;border:4px solid var(--plum);background:rgba(203,208,93,.2);box-shadow:0 0 0 2px rgba(255,255,255,.85),inset 0 0 0 1.5px rgba(255,255,255,.7);animation:hibounce .45s ease-out 1}
+/* lieu-dit de la liste : l’épingle seule, son nom est déjà écrit sur le fond occitan */
+.hiring u{display:none}.hiring.rond .hn{display:none}.hiring.rond i{left:-15px;top:-37px;width:30px;height:30px}.hiring.rond i:after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff}
 /* lieux-dits et rues : encadré dans la fiche, panneau à la place de l'étiquette */
 .full .ldc{border:1px solid var(--line);border-left:5px solid var(--lime);border-radius:14px;padding:15px 17px 17px;max-width:640px;margin:18px 0 20px;background:#fff}
 .full .ldc h4{margin:0!important;font-size:18px!important;line-height:1.25!important;font-weight:800!important;color:var(--slate)!important;text-transform:none!important;letter-spacing:0!important}.full .ldc h4 span{color:var(--muted);font-weight:700}
@@ -1271,6 +1274,8 @@ body.big #lx{font-size:18.5px;width:400px}body.big #lx.bas{width:auto}body.big #
 #pub .g{left:15px;bottom:17px;font-weight:800;font-size:13.5px;border-bottom:2px solid var(--lime);padding-bottom:2px}#pub .v:hover .g{color:var(--lime)}
 #pub .c{right:3px;bottom:134px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;font-size:6px;line-height:8px;opacity:.8;text-shadow:0 0 2px #000,0 0 3px #000}
 #pub .f{position:absolute;z-index:3;right:8px;top:8px;width:28px;height:28px;border:0;border-radius:50%;background:#14181dcc;color:#fff;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;display:grid;place-items:center;padding:0}
+/* flèche : une autre commune, sans attendre */
+#pub .s{position:absolute;z-index:3;right:10px;bottom:11px;width:32px;height:32px;border:0;border-radius:50%;background:#ffffff24;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}#pub .s:hover{background:var(--lime);color:#252A32}#pub .s:focus-visible{outline:3px solid var(--lime)}
 #pub .v:focus-visible{outline:3px solid var(--lime);outline-offset:-4px}#pub .f:focus-visible{outline:3px solid var(--lime)}
 /* bloc de partage, juste après l'histoire du nom : image de la commune + petits logos */
 .ev{background:#7A3A60;color:#fff;border-radius:16px;padding:18px;margin:22px 0 10px;max-width:640px}.ev h4{margin:0!important;font-size:20px!important;line-height:1.2!important;font-weight:800!important;color:#fff!important;text-transform:none!important;letter-spacing:0!important}.ev p{margin:5px 0 0;font-weight:600;font-size:14.5px;line-height:1.4;color:#fff}
@@ -1647,6 +1652,7 @@ const TXD={
  fiche_hyp:["Hypothèses des auteurs","Titre : hypothèses"],
  fiche_hist:["L'histoire du nom","Titre : histoire du nom"],
  fiche_lire:["Lire la suite","Bouton « lire la suite »"],
+ fiche_nom:["En occitan :","Sous l’histoire du nom, avant le nom occitan en gras"],
  env_titre:["Vous connaissez quelqu’un qui habite {commune} ?","Titre du bloc ({commune} = nom de la commune)"],
  env_phrase:["Envoyez-lui l’histoire de sa commune.","Phrase sous le titre"],
  env_titre_oc:["{commune} : coneissetz quauqu’un que i demòra ?","Titre du bloc, site en occitan ({commune} = nom occitan)"],
@@ -1753,6 +1759,8 @@ function applyEdits(it){
 }
 const GF={}; GJ.features.forEach(f=>GF[f.id]=f);
 {const n=t=>norm(t||"").replace(/[^a-z]/g,""), pos=(N,e)=>{let k=N.indexOf(n(e)); if(k<0){const m=norm(e||"").split(/[^a-z]+/).find(y=>y.length>3&&!["saint","sainte","chapelle"].includes(y)); k=m?N.indexOf(m):-1} return k<0?999:k};
+ /* Saint-Martin-le-Pin : le dictionnaire a deux articles presque identiques (p. 591 et « Pin », p. 450) ; on montre le premier */
+ {const f=D.fiches["24458"]; if(f&&f.els&&f.els[1]&&f.els[1].fr==="Pin") f.els.length=1}
  D.pieces.forEach(p=>{const f=D.fiches[p.id]; if(!f||!f.els||f.els.length<2) return; const N=n(p.fr), q=f.els.map(e=>pos(N,e.fr)), o=q.map((_,j)=>j).sort((a,b)=>q[a]-q[b]||a-b); if(o.some((x,j)=>x!==j)) f.ord=o})}
 
 const items=D.pieces.filter(p=>GF[p.id]).map(p=>{const it={p,orig:D.fiches[p.id]||null,gf:GF[p.id]}; applyEdits(it); return it});
@@ -2016,9 +2024,9 @@ async function dessine(it){const o_=!!(it&&it.f&&it.f.oc)&&LANG==="oc"; const W=
   return c}
 let parN=0;
 async function partage(it,titre,texte,url){const n=++parN, q=i=>$("#"+i), img=q("parImg"), go=q("parGo"), nom=(it?it.p.fr:"noms-occitans-dordogne").replace(/[^\p{L}\d]+/gu,"-")+".jpg"; let fic=null, data="", rate=false; const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), dansApp=/FBAN|FBAV|FB_IAB|Instagram/.test(ua);
-  img.removeAttribute("src"); go.hidden=true; q("parAid").hidden=true; q("parT").textContent=it?"Partager "+it.p.fr:"Partager le site"; img.alt="Image à partager : "+titre;
+  img.removeAttribute("src"); go.hidden=true; q("parAid").hidden=true; q("parT").textContent=it?"Partager":"Partager le site"; img.alt="Image à partager : "+titre;
   q("parFb").href="https:\/\/www.facebook.com\/sharer\/sharer.php?u="+encodeURIComponent(url); q("parWa").href="https:\/\/wa.me\/?text="+encodeURIComponent(texte+" "+url);
-  q("parMa").href=mailCom(it,texte,url);
+  mailImage(q("parMa"),it,texte,url);
   const peut=()=>!!(fic&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[fic]})), env=()=>navigator.share({files:[fic]}).catch(()=>{});
   const copie=(t,m)=>{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(()=>m&&toast(m),()=>m&&prompt("Copiez ce lien :",t)):m&&prompt("Copiez ce lien :",t)};
   const garde=m=>{if(!data){toast(rate?"L’image n’a pas pu être faite. Copiez le lien.":"L’image se prépare, réessayez."); return} if(dansApp){toast("Appuyez longtemps sur l’image pour l’enregistrer."); return} /* le navigateur de Facebook et d’Instagram ne sait pas enregistrer un fichier */ const a=document.createElement("a"); a.href=data; a.download=nom; document.body.append(a); a.click(); a.remove(); m&&toast(m)};
@@ -2029,7 +2037,13 @@ async function partage(it,titre,texte,url){const n=++parN, q=i=>$("#"+i), img=q(
 /* adresse mise dans les partages : depuis le Mac (localhost), toujours celle du vrai site, sinon Facebook et les mails reçoivent un lien mort */
 const LIEN=/^(localhost|127\.|\[|$)/.test(location.hostname)?"https:\/\/carte.novelum-ieo24.fr/":new URL("./",location.href).href;
 const lienCom=(n,o)=>(o?"p/oc/":"p/")+n.normalize("NFD").replace(/\p{Mn}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
-const mailCom=(it,texte,url)=>"mailto:?subject="+encodeURIComponent(it&&it.f&&it.f.oc?it.p.fr+(LANG==="oc"?", quò es « ":", c’est « ")+it.f.oc+" » en occitan":"Noms occitans des communes de Dordogne")+"&body="+encodeURIComponent((it&&LANG==="oc"?"Bonjorn":"Bonjour")+",\r\n\r\n"+texte.replace(/ ?[🔊👉]/gu,"").trim().replace(/occitan (?=Découvrez|Descubretz)/,"occitan.\r\n")+" :\r\n"+url+"\r\n");
+const mailTxt=(it,texte,url)=>({s:it&&it.f&&it.f.oc?it.p.fr+(LANG==="oc"?", quò es « ":", c’est « ")+it.f.oc+" » en occitan":"Noms occitans des communes de Dordogne",b:(it&&LANG==="oc"?"Bonjorn":"Bonjour")+",\n\n"+texte.replace(/ ?[🔊👉]/gu,"").trim().replace(/occitan (?=Découvrez|Descubretz)/,"occitan.\n")+" :\n"+url+"\n"});
+const mailCom=(it,texte,url)=>{const m=mailTxt(it,texte,url); return "mailto:?subject="+encodeURIComponent(m.s)+"&body="+encodeURIComponent(m.b.replace(/\n/g,"\r\n"))};
+/* un lien « mailto » ne transporte que du texte. Téléphone, tablette : le menu de partage de l'appareil, qui met l'image dans Mail.
+   Ordinateur : le mail s'ouvre simplement, avec le texte et le lien (coller une image : personne ne saurait). */
+function mailImage(a,it,texte,url){a.href=mailCom(it,texte,url); let f=null; const m=mailTxt(it,texte,url), src=it&&it.f&&it.f.oc?lienCom(it.p.fr,LANG==="oc")+".jpg":"img/partage-carte.jpg", nom=(it?it.p.fr:"noms-occitans-dordogne").replace(/[^\p{L}\d]+/gu,"-")+".jpg";
+  fetch(src).then(r=>r.ok?r.blob():null).then(b=>{if(b&&/^image\//.test(b.type)) f=new File([b],nom,{type:"image/jpeg"})}).catch(()=>{});
+  a.onclick=e=>{if(!f||!matchMedia("(pointer:coarse)").matches||!navigator.canShare||!navigator.canShare({files:[f]})) return; e.preventDefault(); navigator.share({title:m.s,text:m.b,files:[f]}).catch(x=>{if(x.name!=="AbortError") location.href=a.href})}}
 const partTxt=it=>{const oc=it.f?it.f.oc:""; if(oc&&LANG==="oc") return {titre:oc+" · "+it.p.fr,texte:it.p.fr+", quò es « "+oc+" » en occitan 🔊 Descubretz l’origina e l’istòria dau nom de vòstra comuna 👉",url:new URL(lienCom(it.p.fr,1),LIEN).href}; return {titre:it.p.fr+(oc?" · "+oc:""),texte:(oc?it.p.fr+", c’est « "+oc+" » en occitan 🔊 ":"")+"Découvrez l’origine et l’histoire du nom de votre commune 👉",url:new URL(oc?lienCom(it.p.fr):"./",LIEN).href}};
 function shareIt(it){const p=partTxt(it); partage(it,p.titre,p.texte,p.url)}
 /* le bloc « Vous connaissez quelqu'un qui habite… ? », après l'histoire du nom */
@@ -2037,7 +2051,7 @@ function encadreEnvoi(it){if(!it.f||!it.f.oc) return; const oc=LANG==="oc", p=pa
   const s=(p)=>`<i style="background:var(--slate)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg></i>`;
   d.innerHTML=`<img src="${lienCom(it.p.fr,oc)}.jpg" alt="" width="1200" height="630" loading="lazy"><div><h4${oc?' lang="oc"':""}>${esc(T(oc?"env_titre_oc":"env_titre").replace("{commune}",oc?it.f.oc:it.p.fr)).replace(/ ([?:!])/g,"&nbsp;$1")}</h4><p${oc?' lang="oc"':""}>${esc(T(oc?"env_phrase_oc":"env_phrase"))}</p><div class="r"><a href="https:\/\/wa.me\/?text=${E(p.texte+" "+p.url)}" target="_blank" rel="noopener" title="WhatsApp" aria-label="Envoyer par WhatsApp">${S("#parWa")}</a><a href="https:\/\/www.facebook.com\/sharer\/sharer.php?u=${E(p.url)}" target="_blank" rel="noopener" title="Facebook" aria-label="Partager sur Facebook">${S("#parFb")}</a><button type="button" class="ig" title="Instagram" aria-label="Partager sur Instagram">${S("#parIn")}</button><a class="ma" title="Mail" aria-label="Envoyer par mail">${S("#parMa")}</a>${tel?`<button type="button" class="au" title="Autres" aria-label="Envoyer autrement">${s('<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>')}</button>`:`<button type="button" class="co" title="Copier le lien" aria-label="Copier le lien">${s('<path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/>')}</button>`}</div></div>`;
   {const i=d.querySelector("img"); i.onerror=()=>{i.remove(); d.classList.add("si")}}
-  d.querySelector(".ma").href=mailCom(it,p.texte,p.url); d.querySelector(".ig").onclick=()=>shareIt(it);
+  mailImage(d.querySelector(".ma"),it,p.texte,p.url); d.querySelector(".ig").onclick=()=>shareIt(it);
   if(tel) d.querySelector(".au").onclick=()=>navigator.share({text:p.texte,url:p.url}).catch(e=>{if(e.name!=="AbortError") shareIt(it)});
   else d.querySelector(".co").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(p.url).then(()=>toast("Lien copié."),()=>prompt("Copiez ce lien :",p.url)):prompt("Copiez ce lien :",p.url);
   const L=[...full.querySelectorAll(".body .el")]; if(!L.length) return; const x=L.length===1&&L[0].querySelector(".disc.cut,h4")?L[0].querySelector(".fold-h"):null; x?x.before(d):L[L.length-1].after(d)}
@@ -2401,7 +2415,7 @@ function openFull(it,sync){lxFerme(); const vu=new Set();
   const f=it.f; if(!sync) lastFocus=document.activeElement;
   const els=elsT(f).map((e0,i,tt)=>{const r=e0.ref, bas=i<tt.length-1, e=Object.assign({},e0,{disc:rfT(e0.disc,r,bas),hyp:rfT(e0.hyp,r,bas)}); if(r) e.ref=Object.assign({},r,{txt:rfT(r.txt,{p:r.t||r.q,q:r.q},null)}); return e}).map((e,i)=>`<div class="el">
     ${f.els.length>1?`<h3 lang="${e.oc?"oc":"fr"}">${esc(e.oc||e.fr)}</h3>${eauP(e,i)}<div class="sub">${eauP(e,i)?(e.pron?"Prononciation locale "+esc(e.pron):""):esc(e.fr)+(e.pron?" · prononciation locale "+esc(e.pron):"")}</div>`:""}
-    ${e.disc?`<h4>${esc(titH(e,f.els.length>1,f))}</h4><div class="disc cut">${mx(grT(esc(e.disc),e),vu)}</div><button class="more" aria-expanded="false">${esc(T("fiche_lire"))}</button>`:""}${e.ref&&e.ref.id&&byId[e.ref.id]&&byId[e.ref.id]!==it?`<button class="ghost refbtn" data-ref="${e.ref.id}">Origine du nom : voir ${esc((byId[e.ref.id].p.fr||e.ref.fr).replace(/'/g,"’"))}&nbsp;→</button>`:""}
+    ${e.disc?`<h4>${esc(titH(e,f.els.length>1,f))}</h4><div class="disc cut">${mx(grT(esc(e.disc),e),vu)}</div><button class="more" aria-expanded="false">${esc(T("fiche_lire"))}</button>${(f.els.length>1?e.oc:f.oc)?`<p class="nomf">${esc(T("fiche_nom")).replace(/ :/,"&nbsp;:")} <b lang="oc">${esc(f.els.length>1?e.oc:f.oc)}</b></p>`:""}`:""}${e.ref&&e.ref.id&&byId[e.ref.id]&&byId[e.ref.id]!==it?`<button class="ghost refbtn" data-ref="${e.ref.id}">Origine du nom : voir ${esc((byId[e.ref.id].p.fr||e.ref.fr).replace(/'/g,"’"))}&nbsp;→</button>`:""}
     ${e.formes&&e.formes.length?`<button class="fold-h" aria-expanded="false"><span>${esc(T("fiche_formes"))}</span><small>${e.formes.length}</small><i class="chev" aria-hidden="true"></i></button><div class="fold"><div><ol class="tl">${e.formes.map(x=>{const s=splitForme(x);return `<li><span class="d">${esc(s.d)}</span><span><span class="f">${esc(s.f)}</span>${s.s?`<span class="s">${esc(s.s)}</span>`:""}</span></li>`}).join("")}${e.oc?`<li class="auj"><span class="d">aujourd’hui</span><span><span class="f" lang="oc">${esc(e.oc)}</span></span></li>`:""}</ol></div></div>`:""}
     ${e.hyp?`<button class="fold-h" aria-expanded="${!e.disc}"><span>${esc(T("fiche_hyp"))}</span><i class="chev" aria-hidden="true"></i></button><div class="fold${e.disc?"":" open"}"><div><div class="disc">${mx(grT(esc(e.hyp),e).replace(/^- /,"– ").replace(/ - (?=[A-ZÉ])/g,"<br>– "),vu)}</div></div></div>`:""}
   </div>`).join("");
@@ -3108,13 +3122,14 @@ setBase(base); setLang(LANG);
 {const PUB=[["Colombier","colombier","Retro Lenses, CC BY 4.0","50% 28%"],["Lacropte","lacropte","TwoWings, domaine public","50% 50%"],["Coulaures","coulaures","S. Sepp, CC BY-SA 3.0","60% 50%"],["La Tour-Blanche","la-tour-blanche","Père Igor, CC BY-SA 3.0","50% 35%"],["Beauronne","beauronne","Tjustorparn, CC BY-SA 4.0","50% 45%"],["Grand-Castang","grand-castang","Wildfeuer, CC BY-SA 3.0","50% 50%"]];
 const PC=MODS&&Array.isArray(MODS.carres)?MODS.carres:PUB; document.body.classList.toggle("oc",LANG==="oc"); const b=$("#pub"), PM=matchMedia("(min-width:1080px) and (min-height:620px) and (pointer:fine)"), PS=MODS&&MODS.rythme&&Number.isInteger(MODS.rythme.carres)?MODS.rythme.carres:30;
 const file=PC.map(c=>[c,items.find(q=>q.p.fr===c[0])]).filter(c=>c[1]); for(let k=file.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1)); [file[k],file[j]]=[file[j],file[k]]}
-let tour=-1, ferme=false, charge=false;
-const pose=(rate=0)=>{if(!file.length||rate>=file.length) return; tour=(tour+1)%file.length; const [[n,i,a,pos],it]=file[tour], im=new Image(); charge=true; im.onerror=()=>{charge=false; pose(rate+1)};
-  im.onload=()=>{charge=false; if(ferme||(b.firstChild&&b.matches(":hover,:focus-within"))) return; const v=document.createElement("button"), vieux=b.querySelector(".v"); v.type="button"; v.className="v"+(vieux?" neuf":""); v.innerHTML=`<span class="i"><img src="${im.src}" alt="" style="object-position:${pos}"></span><span class="c" aria-hidden="true">${a}</span><span class="q">Pourquoi ça s’appelle</span> <b class="n${n.length>16?" x":n.length>12?" l":""}">${n}&nbsp;?</b> <span class="g">Voir la réponse →</span>`;
+let tour=-1, ferme=false, charge=false, vu=Date.now();
+const pose=(rate=0,clic=false)=>{if(!file.length||rate>=file.length) return; tour=(tour+1)%file.length; const [[n,i,a,pos],it]=file[tour], im=new Image(); charge=true; im.onerror=()=>{charge=false; pose(rate+1,clic)};
+  im.onload=()=>{charge=false; if(ferme||(!clic&&b.firstChild&&b.matches(":hover,:focus-within"))) return; vu=Date.now(); const v=document.createElement("button"), vieux=b.querySelector(".v"); v.type="button"; v.className="v"+(vieux?" neuf":""); v.innerHTML=`<span class="i"><img src="${im.src}" alt="" style="object-position:${pos}"></span><span class="c" aria-hidden="true">${a}</span><span class="q">Pourquoi ça s’appelle</span> <b class="n${n.length>16?" x":n.length>12?" l":""}">${n}&nbsp;?</b> <span class="g">Voir la réponse →</span>`;
     v.onclick=()=>{ouvrir(it); if(it.f&&!enPage()) setTimeout(()=>openFull(it),450)}; /* droit à l’histoire du nom */
     if(vieux){vieux.after(v); vieux.inert=true; setTimeout(()=>{vieux.remove(); v.classList.remove("neuf")},700)}
-    else{const x=document.createElement("button"); x.type="button"; x.className="f"; x.setAttribute("aria-label","Fermer"); x.textContent="✕"; x.onclick=()=>{ferme=true; b.hidden=true}; b.append(v,x); b.hidden=false}}; im.src="img/pub-"+i+".jpg"};
-if(PM.matches){pose(); if(PS&&file.length>1) setInterval(()=>{if(!ferme&&!charge&&!document.hidden&&b.getClientRects().length&&!b.matches(":hover,:focus-within")) pose()},PS*1000)}}
+    else{const x=document.createElement("button"); x.type="button"; x.className="f"; x.setAttribute("aria-label","Fermer"); x.textContent="✕"; x.onclick=()=>{ferme=true; b.hidden=true}; b.append(v,x); b.hidden=false;
+      if(file.length>1){const s=document.createElement("button"); s.type="button"; s.className="s"; s.title="Une autre commune"; s.setAttribute("aria-label","Une autre commune"); s.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; s.onclick=()=>{if(!charge&&b.querySelectorAll(".v").length<2) pose(0,true)}; b.append(s)}}}; im.src="img/pub-"+i+".jpg"};
+if(PM.matches){pose(); if(PS&&file.length>1) setInterval(()=>{if(Date.now()-vu>=PS*1000-600&&!ferme&&!charge&&!document.hidden&&b.getClientRects().length&&!b.matches(":hover,:focus-within")) pose()},1000)}}
 window.addEventListener("hashchange",()=>{const m=location.hash.slice(1).split("/"), h=(m[0]&&!byId[m[0]]&&byId[m[0]+"d"])?m[0]+"d":m[0]; if(h&&byId[h]&&byId[h]!==sel){ouvrir(byId[h]); if(m[1]==="fiche"&&byId[h].f&&!enPage()) setTimeout(()=>openFull(byId[h]),450)}});
 }).catch(e=>{console.error(e); document.getElementById("map").innerHTML='<p style="padding:120px 24px">La carte n\'a pas pu se charger. Vérifiez la connexion.<br><br><button class="ghost" type="button" onclick="location.reload()">Recharger la page</button></p>'});
 </script>
