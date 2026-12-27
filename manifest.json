@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Noms occitans des communes de Dordogne",
  "short_name": "Noms occitans",
- "description": "Écoutez le nom occitan de chaque commune de Dordogne, lisez son histoire et retrouvez les lieux-dits en occitan.",
+ "description": "Découvrez l'histoire du nom de votre commune en Dordogne, et écoutez comment il se dit en occitan.",
  "lang": "fr",
  "dir": "ltr",
  "start_url": "./",
