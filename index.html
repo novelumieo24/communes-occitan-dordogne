@@ -1714,6 +1714,9 @@ const charger=(f,n=2)=>fetch(f,{cache:"no-cache"}).then(r=>{if(!r.ok) throw new 
 Promise.all([charger("data.json"),charger("communes.geojson"),charger("dep.json"),fetch("modifications.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(function([D,GJ,DEP,MODS]){
 const $=s=>document.querySelector(s);
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[’']/g," ").replace(/-/g," ");
+/* autres noms français qu'on lit sur les panneaux ou qu'on entend (tous cités dans le livre) : seulement pour la recherche, jamais affichés */
+const AUTRES={"24085":"Lacassagne","24095":"Chaleix","24097":"Champagne-et-Fontaines","24105":"Le Chapdeuil","24121":"Chourgnac-d’Ans","24199":"Goûts-Rossignol","24213":"Jaures","24222":"Laforce","24269":"Miallet","24291":"Montignac-sur-Vézère","24293":"Montplaisant","24309":"Neuvic-sur-l’Isle","24361":"Saint-Aigne","24393":"Sainte-Croix-de-Beaumont","24403":"Saint-Félix-de-Mareuil","24404":"Saint-Félix-de-Reilhac","24413":"Saint-Georges-de-Blancaneix","24414":"Saint-Georges-de-Montclar","24429":"Saint-Jory-Lasbloux","24472":"Saint-Naixent","24494":"Saint-Rémy-sur-Lidoire","24499":"Saint-Sauveur-de-Bergerac","24518":"Salon-de-Vergt","24546":"Le Temple-Laguyon"};
+const autreN=it=>norm(AUTRES[it.p.id]||"");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let sel=null, LANG=(()=>{try{return sessionStorage.getItem("noms.lien")}catch(e){}})()||store.get("noms.lang")||"fr"; /* noms.lien : lien partagé en occitan, le temps de la visite */
@@ -2265,7 +2268,7 @@ $("#banVoir").onclick=()=>{banDeplie(true); const o=$("#banOutil"); o.style.scro
 $("#banCom").addEventListener("change",e=>{const it=byId[e.target.value]||null; boxCom=it||boxCom; $("#banQ").value=it?it.p.fr:""; $("#banL").innerHTML=""; banMairie(it)});
 /* on tape son nom, puis on touche la commune : la longue liste de l’iPhone restait bloquée */
 {const q=$("#banQ"), l=$("#banL"), prend=id=>{const c=$("#banCom"); c.value=id; q.blur(); c.dispatchEvent(new Event("change",{bubbles:true}))};
- const cherche=()=>{const v=norm(q.value.trim()).replace(/^st /,"saint ").replace(/^ste /,"sainte "); if(!v){l.innerHTML=""; return} const nm=x=>norm(x.p.fr), R=items.filter(x=>banOk(x)&&(nm(x).includes(v)||norm(x.f.oc).includes(v))).sort((a,b)=>nm(b).startsWith(v)-nm(a).startsWith(v)||a.p.fr.localeCompare(b.p.fr,"fr")).slice(0,6);
+ const cherche=()=>{const v=norm(q.value.trim()).replace(/^st /,"saint ").replace(/^ste /,"sainte "); if(!v){l.innerHTML=""; return} const nm=x=>norm(x.p.fr)+" "+autreN(x), R=items.filter(x=>banOk(x)&&(nm(x).includes(v)||norm(x.f.oc).includes(v))).sort((a,b)=>nm(b).startsWith(v)-nm(a).startsWith(v)||a.p.fr.localeCompare(b.p.fr,"fr")).slice(0,6);
   l.innerHTML=R.length?R.map(x=>`<button type="button" data-id="${x.p.id}">${esc(x.p.fr)}${x.p.act&&x.p.act!==x.p.fr?` <i>(${esc(x.p.act)})</i>`:""}</button>`).join(""):"<div>Aucune commune trouvée. Vérifiez l’orthographe.</div>"; l.querySelectorAll("button").forEach(b=>b.onclick=()=>prend(b.dataset.id))};
  q.oninput=cherche; q.onfocus=()=>q.select(); q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault(); const b=l.querySelector("button"); if(b) b.click()}}}
 /* l’image en grand */
@@ -2616,7 +2619,7 @@ const LEX=[["topo","toponymes?","Toponyme","Nom de lieu.",20],
 const LEXR=new RegExp("(?<![\\p{L}\\p{N}°*-])(?:"+LEX.map(l=>"("+l[1]+")").join("|")+")(?![\\p{L}\\p{N}])","gu");
 const mx=(h,vu)=>h.replace(LEXR,(m,...g)=>{const i=g.findIndex((x,j)=>j<LEX.length&&x!==undefined); if(vu.has(i)) return m; vu.add(i); return `<span class="mx" role="button" tabindex="0" aria-expanded="false" data-mx="${i}">${m}</span>`});
 const lx=document.createElement("div"); lx.id="lx"; lx.setAttribute("aria-live","polite"); lx.hidden=true; document.body.append(lx);
-const lxSrc=x=>+x?"Source : Dictionnaire toponymique, p. "+x:`Source : <a href="https://fr.${x[0]==="W"?"wiktionary":"wikipedia"}.org/wiki/${encodeURIComponent(x.slice(2).replace(/ /g,"_"))}" target="_blank" rel="noopener">${x[0]==="W"?"Wiktionnaire":"Wikipédia"}</a>, CC BY-SA 4.0`;
+const lxSrc=x=>+x?"Source : Jean Roux, <i>Dictionnaire toponymique des communes de Dordogne</i>, © Novelum\u00a0– IEO Perigòrd et Lo Congrès permanent de la lenga occitana, 2020":`Source : <a href="https://fr.${x[0]==="W"?"wiktionary":"wikipedia"}.org/wiki/${encodeURIComponent(x.slice(2).replace(/ /g,"_"))}" target="_blank" rel="noopener">${x[0]==="W"?"Wiktionnaire":"Wikipédia"}</a>, CC BY-SA 4.0`;
 let lxM=null,lxFixe=false,lxT=null,lxY=0;
 function lxFerme(){clearTimeout(lxT); if(!lxM) return; lxM.classList.remove("on"); lxM.setAttribute("aria-expanded","false"); lxM=null; lx.hidden=true}
 function lxOuvre(m,fixe,x,y){clearTimeout(lxT); if(lxM!==m){lxFerme(); lxM=m; m.classList.add("on"); m.setAttribute("aria-expanded","true"); const l=LEX[+m.dataset.mx];
@@ -2813,7 +2816,7 @@ function openLD(o,keep){
   const rev=$("#lRev"); if(rev) rev.onclick=()=>{const o=d.o; delete LD.ed[o.id]; Object.assign(o,o.orig); o.mk.setLatLng([o.lat,o.lon]); o.mk.setIcon(mtIcon(o)); saveLD(); done()};
   $("#lOcN").focus();
 }
-function saveEdits(it){store.set("noms.edits",JSON.stringify(EDITS)); saveFile(); applyEdits(it); it.k=memeSent(norm(it.p.fr+" "+(it.f?it.f.oc:"")+" "+it.p.act+" "+ocNeuf(it.p))); if(it.layer) comLayer.resetStyle(it.layer); setLang(LANG); count()}
+function saveEdits(it){store.set("noms.edits",JSON.stringify(EDITS)); saveFile(); applyEdits(it); it.k=memeSent(norm(it.p.fr+" "+(it.f?it.f.oc:"")+" "+it.p.act+" "+ocNeuf(it.p)+" "+autreN(it))); if(it.layer) comLayer.resetStyle(it.layer); setLang(LANG); count()}
 function textRows(){
   const rows=[];
   document.querySelectorAll("[data-t],[data-tp]").forEach(e=>{const k=e.dataset.t||e.dataset.tp; if(rows.some(r=>r.k===k)) return; rows.push({k,g:e.dataset.tg,l:e.dataset.tl,d:TXS[k]})});
@@ -2847,7 +2850,7 @@ const q=$("#q"), res=$("#res"); let cur=-1, found=[];
 const memeSent=t=>t.replace(/\bsench\b/g,"sent");
 /* « Vergt (24) », « Périgueux, Dordogne », « Périgueux. » : on garde le nom */
 const nettoie=t=>t.replace(/\s*[,(]\s*(24\d{0,3}|dordogne|dordonha|france)\s*\)?\s*$/i,"").replace(/^(24\d{3})\s+(?=\D)/,"").replace(/[.,;()]/g," ").replace(/\s+/g," ").trim();
-items.forEach(it=>it.k=memeSent(norm(it.p.fr+" "+(it.f?it.f.oc:"")+" "+it.p.act+" "+ocNeuf(it.p)))); MT.forEach(o=>o.q=norm(o.fr+" "+o.oc));
+items.forEach(it=>it.k=memeSent(norm(it.p.fr+" "+(it.f?it.f.oc:"")+" "+it.p.act+" "+ocNeuf(it.p)+" "+autreN(it)))); MT.forEach(o=>o.q=norm(o.fr+" "+o.oc));
 let LOC=[], AD=[], adT=0, adN=0, adWait=false;
 const adKey=s=>norm(s).replace(/\s+/g," ").trim();
 function comAt(lat,lon,code){
@@ -2900,7 +2903,7 @@ function search(){const cp=q.value.trim(); if(/^24\d{3}$/.test(cp)||(/^\d{5}$/.t
   /* les lettres tapées sont le début d’un mot, jamais le milieu */
   const debut=(n,w)=>(" "+n).includes(" "+w), court=colle.length<3;
   const rang=it=>{const f=norm(it.p.fr), c=oc(it), [n,m]=LANG==="oc"&&c?[c,f]:[f,c];
-    if(n===plein||m===plein||(/d$/.test(it.p.id)&&(norm(it.p.act)===plein||(ocNeuf(it.p)&&memeSent(norm(ocNeuf(it.p)))===plein)))) return 0;
+    if(n===plein||m===plein||autreN(it)===plein||(/d$/.test(it.p.id)&&(norm(it.p.act)===plein||(ocNeuf(it.p)&&memeSent(norm(ocNeuf(it.p)))===plein)))) return 0;
     if(n.startsWith(plein)) return 1;
     if(sansArt1(n).startsWith(plein)) return 2;
     if(m&&(m.startsWith(plein)||sansArt1(m).startsWith(plein))) return 3;
