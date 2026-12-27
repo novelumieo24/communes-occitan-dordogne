@@ -1490,7 +1490,7 @@ header .seg.lang .long{display:inline!important}header .seg.lang .short{display:
 <li><b>Durée :</b> tant que la carte existe, dix ans au plus, dans le monde entier puisque la carte est sur internet.</li>
 <li><b>Votre nom :</b> il est affiché comme vous l’avez choisi. Votre nom et votre e-mail sont gardés avec la photo, comme preuve de votre accord.</li>
 <li><b>Vous changez d’avis ?</b> Écrivez à novelum.ieo24@free.fr : nous retirons la photo de la carte. Les images déjà partagées par d’autres personnes ne peuvent pas être rappelées.</li></ul><h3 id="legDon">Données personnelles</h3><p>Le site ne demande aucun compte. Il ne recueille de données personnelles que si vous nous écrivez avec le formulaire. La position utilisée par « Me localiser », si vous l’autorisez, reste dans votre navigateur. Quand vous cherchez une rue, le texte tapé est envoyé au service d’adresses de l’IGN (Géoplateforme) pour la trouver ; rien d’autre n’est transmis. Les formulaires « Une question, une remarque ? », « Demander une étude toponymique » et « Demander des panneaux d’entrée de bourg » envoient votre message par e-mail à Novelum – IEO Perigòrd, par l’intermédiaire du service d’envoi Web3Forms (société Web3Creative, en Inde, avec des serveurs aux États-Unis). Ce service garde une copie du message et des données techniques d’envoi, comme l’adresse IP, pendant trois ans au plus. Novelum – IEO Perigòrd est responsable de ces données et s’en sert seulement pour vous répondre, ce qui est son intérêt légitime ; elles ne sont ni publiées ni cédées. Novelum garde vos messages un an au plus après notre dernier échange, puis les efface. Seule exception : une demande de panneaux est transmise au Département de la Dordogne, qui les prend en charge. Votre nom et votre e-mail sont facultatifs, sauf l’e-mail pour une demande d’étude, et le nom et l’e-mail pour une demande de panneaux. Si vous préférez, écrivez-nous directement par e-mail. Vous pouvez demander à voir vos données, à les corriger ou à les effacer, ou vous opposer à leur utilisation : nous vous répondons dans un délai d’un mois. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr). Pour exercer vos droits ou poser une question : <a href="mailto:novelum.ieo24@free.fr">novelum.ieo24@free.fr</a>.</p><p>Le formulaire « Ajouter la photo du panneau bilingue » envoie votre photo, votre prénom, votre nom et, si vous le donnez, votre e-mail à Novelum – IEO Perigòrd, par les services de Google (Drive et Gmail). Web3Forms nous prévient de son arrivée : il reçoit le nom de la commune et les données techniques d’envoi, comme l’adresse IP, mais ni la photo, ni votre nom, ni votre e-mail. Votre nom n’apparaît sur la carte que si vous le choisissez. La photo est publiée avec votre accord ; vous pouvez le retirer à tout moment en nous écrivant, et nous l’enlevons.</p>
-<h3>Cookies</h3><p><span data-gc-off hidden></span><span data-gc-on hidden>Le site n’utilise aucun cookie. Pour savoir combien de personnes le consultent, il compte les visites et les communes ouvertes, de façon anonyme, avec GoatCounter (service européen) : aucune donnée n’est enregistrée sur votre appareil, votre adresse IP n’est pas conservée, et les visiteurs qui demandent à « ne pas être suivis » ne sont pas comptés.</span> Il garde seulement, dans votre navigateur, quelques réglages pratiques : la langue choisie, « texte plus grand », les messages déjà vus et, tant que la carte n’est pas publique, la clé tirée de votre code d’accès. Il y garde aussi une copie de la carte, pour qu’elle s’ouvre sans réseau. Ces réglages ne servent qu’à vous et ne sont transmis à personne ; vous pouvez les effacer depuis les réglages de votre navigateur. C’est pourquoi aucun bandeau de consentement n’est affiché.</p>
+<h3>Cookies</h3><p><span data-gc-off hidden></span><span data-gc-on hidden>Le site n’utilise aucun cookie. Pour savoir combien de personnes le consultent, il compte les visites, les communes et les histoires ouvertes, les écoutes, les partages, les documents téléchargés, les ouvertures et les installations de l’appli, le type d’appareil, le pays ou la région et la façon d’arriver sur la carte (autre site, lien reçu par SMS, par mail…), de façon anonyme, avec GoatCounter (service européen) : aucune donnée n’est enregistrée sur votre appareil, votre adresse IP n’est pas conservée, et les visiteurs qui demandent à « ne pas être suivis » ne sont pas comptés.</span> Il garde seulement, dans votre navigateur, quelques réglages pratiques : la langue choisie, « texte plus grand », les messages déjà vus et, tant que la carte n’est pas publique, la clé tirée de votre code d’accès. Il y garde aussi une copie de la carte, pour qu’elle s’ouvre sans réseau. Ces réglages ne servent qu’à vous et ne sont transmis à personne ; vous pouvez les effacer depuis les réglages de votre navigateur. C’est pourquoi aucun bandeau de consentement n’est affiché.</p>
 <p>La page est envoyée par GitHub (États-Unis) et les fonds de carte par les serveurs de l’IGN et d’OpenStreetMap : ils reçoivent donc, comme pour tout site, l’adresse technique (IP) de votre appareil.</p>
 <h3>Accessibilité</h3><p>La carte n’a pas encore fait l’objet d’un audit officiel d’accessibilité (RGAA). Toutes les communes sont aussi accessibles sans la carte, avec la recherche et la liste. Le bouton « A+ » agrandit le texte, et presque toutes les prononciations sont aussi écrites. Si quelque chose vous empêche d’utiliser le site, écrivez-nous à <a href="mailto:novelum.ieo24@free.fr">novelum.ieo24@free.fr</a> : nous vous enverrons l’information autrement.</p></div>
   </div></section>
@@ -1921,7 +1921,7 @@ const comLayer=L.geoJSON(GJ,{style:styleOf,onEachFeature:(f,l)=>{
   l.on("mouseover",e=>{tipBox=l; if(it!==sel) l.setStyle(plain()?{fillColor:PGH[it.p.pg]||"#B77E9E"}:{fillOpacity:0.18,weight:1.5,opacity:.9}); showTip(e.originalEvent,nameA(it),tipB(it)+hintOf(it)); if(it.snd.length) resolve(it.snd[0].f).catch(()=>{})});
   l.on("mousemove",e=>moveTip(e.originalEvent));
   l.on("mouseout",()=>{comLayer.resetStyle(l); tipBox=null; hideTip()});
-  l.on("click",e=>{L.DomEvent.stopPropagation(e); if(PLACE){PLACE(e.latlng); return} unlockAudio(); if(approche(e.latlng)) return; if(!PETIT()&&it===sel) choose(it,"fort",false); else ouvrir(it,false,true)});
+  l.on("click",e=>{L.DomEvent.stopPropagation(e); if(PLACE){PLACE(e.latlng); return} unlockAudio(); if(approche(e.latlng)) return; premiere(it); if(!PETIT()&&it===sel) choose(it,"fort",false); else ouvrir(it,false,true)});
 }}).addTo(map);
 // voile autour du département et contour
 // départements voisins (carte simple) et voile (autres fonds)
@@ -2065,7 +2065,7 @@ function unlockAudio(){if(unlocked) return; unlocked=true; try{au.src=SIL; const
 function playSrc(src,btn){const tok=++playTok; document.querySelectorAll(".play.on").forEach(b=>b.classList.remove("on"));
   playingBtn=btn||null; btn&&btn.classList.add("on");
   resolve(src).then(u=>{if(tok!==playTok) return; au.src=u; const p=au.play(); p&&p.catch(()=>{btn&&btn.classList.remove("on")})}).catch(()=>{btn&&btn.classList.remove("on"); if(tok===playTok) toast("Le son n’a pas pu être chargé. Vérifiez la connexion, puis réessayez.")})}
-function playBtn(btn,src){if(playingBtn===btn&&btn.classList.contains("on")){playTok++; au.pause(); btn.classList.remove("on"); return} unlockAudio(); playSrc(src,btn)}
+function playBtn(btn,src){if(playingBtn===btn&&btn.classList.contains("on")){playTok++; au.pause(); btn.classList.remove("on"); return} compter("ecoute/"+(sel?sel.p.id:"autre"),"Nom écouté",true); unlockAudio(); playSrc(src,btn)}
 au.addEventListener("ended",()=>playingBtn&&playingBtn.classList.remove("on"));
 function stopAudio(){playTok++; au.pause(); document.querySelectorAll(".play.on").forEach(b=>b.classList.remove("on"))}
 const playHTML=lbl=>`<span class="ic"><svg aria-hidden="true" class="tri" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="lbl">${lbl}</span>`;
@@ -2136,20 +2136,27 @@ async function dessine(it){const o_=!!(it&&it.f&&it.f.oc)&&LANG==="oc"; const W=
   x.fillStyle="#fff"; x.fillRect(0,H-HB,W,HB); let xd=W-M; [l2,l1].forEach(l=>{if(!l) return; const h=l===l1?104:84, w=l.naturalWidth*h/l.naturalHeight; xd-=w; x.drawImage(l,xd,H-HB/2-h/2,w,h); xd-=26});
   const u=location.hostname==="localhost"||!location.hostname?"carte.novelum-ieo24.fr":location.host; x.fillStyle="#252A32"; x.font=F(800,taille(u,800,38,xd-M-10)); if(it){x.fillText(u,M,H-HB/2+30); x.font=F(600,27); x.fillText(o_?"Trobatz vòstra comuna":"Trouvez votre commune sur",M,H-HB/2-16)} else x.fillText(u,M,H-HB/2+13); /* une image d’Instagram n’est pas cliquable : l’adresse est mise en avant */
   return c}
-let parN=0;
-async function partage(it,titre,texte,url){const n=++parN, q=i=>$("#"+i), img=q("parImg"), go=q("parGo"), nom=(it?it.p.fr:"noms-occitans-dordogne").replace(/[^\p{L}\d]+/gu,"-")+".jpg"; let fic=null, data="", rate=false; const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), dansApp=/FBAN|FBAV|FB_IAB|Instagram/.test(ua);
+/* partages et écoutes : comptés sans savoir qui, ni à qui. Un partage = un bouton touché. */
+let parN=0, PARIT=null;
+const PARB={parFb:"facebook",parWa:"whatsapp",parSm:"sms",parMa:"mail",parIn:"instagram",parDl:"image",parCo:"lien",parGo:"autre"};
+document.addEventListener("click",e=>{const b=e.target.closest("#parBox [id],.ev .r>*"); if(!b) return; let q=PARB[(e.target.closest(Object.keys(PARB).map(i=>"#"+i).join())||{}).id], it=PARIT;
+  if(b.closest(".ev")){it=sel; q=b.matches(".sm")?"sms":b.matches(".ma")?"mail":b.matches(".au")?"autre":b.matches(".co")?"lien":/wa\.me/.test(b.href||"")?"whatsapp":/facebook/.test(b.href||"")?"facebook":""} /* Instagram y ouvre la fenêtre Partager : compté là-bas */
+  if(q) compter("partage/"+q+"/"+(it?it.p.id:"site"),"Partage : "+q,true)},true);
+async function partage(it,titre,texte,url){PARIT=it; const n=++parN, q=i=>$("#"+i), img=q("parImg"), go=q("parGo"), nom=(it?it.p.fr:"noms-occitans-dordogne").replace(/[^\p{L}\d]+/gu,"-")+".jpg"; let fic=null, data="", rate=false; const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), dansApp=/FBAN|FBAV|FB_IAB|Instagram/.test(ua);
   img.removeAttribute("src"); go.hidden=true; q("parAid").hidden=true; q("parT").textContent=it?"Partager":"Partager le site"; img.alt="Image à partager : "+titre;
-  q("parFb").href="https:\/\/www.facebook.com\/sharer\/sharer.php?u="+encodeURIComponent(url); q("parWa").href="https:\/\/wa.me\/?text="+encodeURIComponent(texte+" "+url);
-  mailImage(q("parMa"),it,texte,url); q("parSm").href=smsLien(texte,url);
+  q("parFb").href="https:\/\/www.facebook.com\/sharer\/sharer.php?u="+encodeURIComponent(url); q("parWa").href="https:\/\/wa.me\/?text="+encodeURIComponent(texte+" "+venu(url,"whatsapp"));
+  mailImage(q("parMa"),it,texte,venu(url,"mail")); q("parSm").href=smsLien(texte,venu(url,"sms"));
   const peut=()=>!!(fic&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[fic]})), env=()=>navigator.share({files:[fic]}).catch(()=>{});
   const copie=(t,m)=>{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(()=>m&&toast(m),()=>m&&prompt("Copiez ce lien :",t)):m&&prompt("Copiez ce lien :",t)};
   const garde=m=>{if(!data){toast(rate?"L’image n’a pas pu être faite. Copiez le lien.":"L’image se prépare, réessayez."); return} if(dansApp){toast("Appuyez longtemps sur l’image pour l’enregistrer."); return} /* le navigateur de Facebook et d’Instagram ne sait pas enregistrer un fichier */ const a=document.createElement("a"); a.href=data; a.download=nom; document.body.append(a); a.click(); a.remove(); m&&toast(m)};
-  go.onclick=()=>peut()&&env(); q("parIn").onclick=()=>{if(peut()){env(); return} if(!data||dansApp){garde(); return} garde(); const a=q("parAid"); a.hidden=false; a.scrollIntoView({block:"nearest"}); a.querySelector("a").focus({preventScroll:true})}; q("parDl").onclick=()=>{if(ios&&peut()){env(); toast("Choisissez « Enregistrer l’image ».")} else garde("Image enregistrée.")}; /* iPhone : sinon l’image part dans Fichiers, pas dans Photos */ q("parCo").onclick=()=>copie(url,"Lien copié.");
+  go.onclick=()=>peut()&&env(); q("parIn").onclick=()=>{if(peut()){env(); return} if(!data||dansApp){garde(); return} garde(); const a=q("parAid"); a.hidden=false; a.scrollIntoView({block:"nearest"}); a.querySelector("a").focus({preventScroll:true})}; q("parDl").onclick=()=>{if(ios&&peut()){env(); toast("Choisissez « Enregistrer l’image ».")} else garde("Image enregistrée.")}; /* iPhone : sinon l’image part dans Fichiers, pas dans Photos */ q("parCo").onclick=()=>copie(venu(url,"lien"),"Lien copié.");
   ouvreBox("parBox");
   try{const c=await dessine(it); if(n!==parN) return; data=c.toDataURL("image/jpeg",.9); img.src=data; const b=atob(data.split(",")[1]), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); fic=new File([u],nom,{type:"image/jpeg"}); go.hidden=!peut()}catch(e){rate=true; console.warn("image de partage",e)}}
 /* un lien par commune (fabriqué par partage/fabriquer.py) : WhatsApp et Facebook montrent son image, et le lien ouvre sa fiche */
 /* adresse mise dans les partages : depuis le Mac (localhost), toujours celle du vrai site, sinon Facebook et les mails reçoivent un lien mort */
 const LIEN=/^(localhost|127\.|\[|$)/.test(location.hostname)?"https:\/\/carte.novelum-ieo24.fr/":new URL("./",location.href).href;
+/* chaque bouton de partage marque son lien (?de=sms, ?de=mail…) : c'est le seul moyen de savoir par où l'on arrive. Rien sur la personne. */
+const venu=(url,de)=>{const u=new URL(url,LIEN); u.searchParams.set("de",de); return u.href};
 const lienCom=(n,o)=>(o?"p/oc/":"p/")+n.normalize("NFD").replace(/\p{Mn}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 const mailTxt=(it,texte,url)=>({s:it&&it.f&&it.f.oc?it.p.fr+(LANG==="oc"?", quò es « ":", c’est « ")+it.f.oc+" » en occitan":"Noms occitans des communes de Dordogne",b:(it&&LANG==="oc"?"Bonjorn":"Bonjour")+",\n\n"+texte.replace(/ ?[🔊👉]/gu,"").trim().replace(/occitan (?=Découvrez|Descubretz)/,"occitan.\n")+" :\n"+url+"\n\nNoms occitans des communes de Dordogne\n"});
 /* SMS : ouvre Messages avec le texte et le lien ; l’image arrive toute seule par l’aperçu du lien */
@@ -2165,11 +2172,11 @@ function shareIt(it){const p=partTxt(it); partage(it,p.titre,p.texte,p.url)}
 /* le bloc « Vous connaissez quelqu'un qui habite… ? », après l'histoire du nom */
 function encadreEnvoi(it){if(!it.f||!it.f.oc) return; const oc=LANG==="oc", p=partTxt(it), tel=!!navigator.share&&matchMedia("(pointer:coarse)").matches, d=document.createElement("div"), E=encodeURIComponent, S=x=>document.querySelector(x+" i").outerHTML; d.className="ev";
   const s=(p)=>`<i style="background:var(--slate)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg></i>`;
-  d.innerHTML=`<img src="${lienCom(it.p.fr,oc)}.jpg" alt="" width="1200" height="630" loading="lazy"><div><h4${oc?' lang="oc"':""}>${esc(T(oc?"env_titre_oc":"env_titre").replace("{commune}",oc?it.f.oc:it.p.fr)).replace(/ ([?:!])/g,"&nbsp;$1")}</h4><p${oc?' lang="oc"':""}>${esc(T(oc?"env_phrase_oc":"env_phrase"))}</p><div class="r"><a href="https:\/\/wa.me\/?text=${E(p.texte+" "+p.url)}" target="_blank" rel="noopener" title="WhatsApp" aria-label="Envoyer par WhatsApp">${S("#parWa")}</a><a href="https:\/\/www.facebook.com\/sharer\/sharer.php?u=${E(p.url)}" target="_blank" rel="noopener" title="Facebook" aria-label="Partager sur Facebook">${S("#parFb")}</a><button type="button" class="ig" title="Instagram" aria-label="Partager sur Instagram">${S("#parIn")}</button>${tel?`<a class="sm" href="${smsLien(p.texte,p.url)}" title="SMS" aria-label="Envoyer par SMS">${S("#parSm")}</a>`:""}<a class="ma" title="Mail" aria-label="Envoyer par mail">${S("#parMa")}</a>${tel?`<button type="button" class="au" title="Autres" aria-label="Envoyer autrement">${s('<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>')}</button>`:`<button type="button" class="co" title="Copier le lien" aria-label="Copier le lien">${s('<path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/>')}</button>`}</div></div>`;
+  d.innerHTML=`<img src="${lienCom(it.p.fr,oc)}.jpg" alt="" width="1200" height="630" loading="lazy"><div><h4${oc?' lang="oc"':""}>${esc(T(oc?"env_titre_oc":"env_titre").replace("{commune}",oc?it.f.oc:it.p.fr)).replace(/ ([?:!])/g,"&nbsp;$1")}</h4><p${oc?' lang="oc"':""}>${esc(T(oc?"env_phrase_oc":"env_phrase"))}</p><div class="r"><a href="https:\/\/wa.me\/?text=${E(p.texte+" "+venu(p.url,"whatsapp"))}" target="_blank" rel="noopener" title="WhatsApp" aria-label="Envoyer par WhatsApp">${S("#parWa")}</a><a href="https:\/\/www.facebook.com\/sharer\/sharer.php?u=${E(p.url)}" target="_blank" rel="noopener" title="Facebook" aria-label="Partager sur Facebook">${S("#parFb")}</a><button type="button" class="ig" title="Instagram" aria-label="Partager sur Instagram">${S("#parIn")}</button>${tel?`<a class="sm" href="${smsLien(p.texte,venu(p.url,"sms"))}" title="SMS" aria-label="Envoyer par SMS">${S("#parSm")}</a>`:""}<a class="ma" title="Mail" aria-label="Envoyer par mail">${S("#parMa")}</a>${tel?`<button type="button" class="au" title="Autres" aria-label="Envoyer autrement">${s('<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>')}</button>`:`<button type="button" class="co" title="Copier le lien" aria-label="Copier le lien">${s('<path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/>')}</button>`}</div></div>`;
   {const i=d.querySelector("img"); i.onerror=()=>{i.remove(); d.classList.add("si")}}
-  mailImage(d.querySelector(".ma"),it,p.texte,p.url); d.querySelector(".ig").onclick=()=>shareIt(it);
-  if(tel) d.querySelector(".au").onclick=()=>navigator.share({text:p.texte,url:p.url}).catch(e=>{if(e.name!=="AbortError") shareIt(it)});
-  else d.querySelector(".co").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(p.url).then(()=>toast("Lien copié."),()=>prompt("Copiez ce lien :",p.url)):prompt("Copiez ce lien :",p.url);
+  mailImage(d.querySelector(".ma"),it,p.texte,venu(p.url,"mail")); d.querySelector(".ig").onclick=()=>shareIt(it);
+  if(tel) d.querySelector(".au").onclick=()=>navigator.share({text:p.texte,url:venu(p.url,"telephone")}).catch(e=>{if(e.name!=="AbortError") shareIt(it)});
+  else d.querySelector(".co").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(venu(p.url,"lien")).then(()=>toast("Lien copié."),()=>prompt("Copiez ce lien :",venu(p.url,"lien"))):prompt("Copiez ce lien :",venu(p.url,"lien"));
   const L=[...full.querySelectorAll(".body .el")]; if(!L.length) return; const x=L.length===1&&L[0].querySelector(".disc.cut,h4")?L[0].querySelector(".fold-h"):null; x?x.before(d):L[L.length-1].after(d)}
 function shareApp(){partage(null,"Noms occitans des communes de Dordogne","Découvrez l’origine et l’histoire du nom de votre commune, et son nom en occitan 👉",LIEN)}
 /* ---------- Le livre et le soutien à Novelum ---------- */
@@ -2246,7 +2253,7 @@ async function dessineBanTexte(it,haut){const W=1600,HP=388,c=document.createEle
   const u=t[3].replace(/^https?:../,""); let X=W-60; const m=H-72; [[l2,76],[l1,98]].forEach(([l,h])=>{if(!l) return; const w=l.naturalWidth*h/l.naturalHeight; X-=w; x.drawImage(l,X,m-h/2,w,h); X-=24});
   let g=34; x.font=F(800,g); while(g>20&&x.measureText(u).width>X-100) x.font=F(800,--g); x.fillStyle="#7A3A60"; x.fillText(u,60,m+12); x.strokeStyle="#D5D9DE"; x.lineWidth=2; x.strokeRect(1,1,W-2,H-2); return c}
 /* bandeau cliquable : l’image, le lien et le texte, à coller tel quel dans le site de la mairie */
-function banCode(it){const u=new URL(lienCom(it.p.fr),LIEN).href, p=banTxt(it,1); return `<div style="max-width:1200px;margin:0 auto">\n<a href="${u}" target="_blank" rel="noopener"><img src="${u}-bandeau.jpg" alt="${esc(it.p.fr)}, ${esc(it.f.oc)} en occitan : découvrez l’origine et l’histoire du nom de votre commune" width="1200" height="375" style="display:block;width:100%;height:auto;border:0"></a>\n<p>${p[0]} ${p[3]}</p>\n<p><small>${p[1]}<br>${p[2]}</small></p>\n</div>`}
+function banCode(it){const u=venu(lienCom(it.p.fr),"bandeau"), p=banTxt(it,1); return `<div style="max-width:1200px;margin:0 auto">\n<a href="${u}" target="_blank" rel="noopener"><img src="${u}-bandeau.jpg" alt="${esc(it.p.fr)}, ${esc(it.f.oc)} en occitan : découvrez l’origine et l’histoire du nom de votre commune" width="1200" height="375" style="display:block;width:100%;height:auto;border:0"></a>\n<p>${p[0]} ${p[3]}</p>\n<p><small>${p[1]}<br>${p[2]}</small></p>\n</div>`}
 let banN=0, banF=null, banEx=null; const banExemple=()=>{const j=$("#banImg2"); if(!banEx) return; j.width=banEx.w; j.height=banEx.h; j.src=banEx.u; j.alt="Exemple d’image à télécharger, avec Vergt"}; const banOk=x=>!!(x&&x.f&&x.f.oc);
 async function banMairie(it){const n=++banN, i=$("#banImg"), ex=it||byId["24571"]; banF=null; if(!$("#banVig").src) dessineBan(ex).then(c=>dessineBanTexte(ex,c)).then(c=>{$("#banVig").src=c.toDataURL("image/jpeg",.9); banEx={u:$("#banVig").src,w:c.width,h:c.height}; if(!$("#banCom").value) banExemple()}).catch(()=>{}); ["banDl","banTx","banCo"].forEach(k=>$("#"+k).disabled=true); $("#banOutil").classList.toggle("ex",!it); document.querySelectorAll(".m-ban .m-bs").forEach((e,k)=>e.hidden=!it&&k===0); if(!it) banExemple(); i.alt=(it?"Bandeau de ":"Exemple de bandeau : ")+ex.p.fr;
   try{const c=await dessineBan(ex); if(n!==banN) return; i.src=c.toDataURL("image/jpeg",.92); if(it){const d=await dessineBanTexte(it,c); if(n!==banN) return; const j=$("#banImg2"); j.width=d.width; j.height=d.height; j.src=d.toDataURL("image/jpeg",.92); j.alt="Image à télécharger. "+banTxt(it).join(" "); banF={u:j.src,n:"nom-occitan-"+lienCom(it.p.fr).slice(2)+".jpg",it}; ["banDl","banTx","banCo"].forEach(k=>$("#"+k).disabled=false)}}catch(e){console.warn("bandeau",e)}}
@@ -2300,7 +2307,7 @@ function showCard(it){
    <div class="pts"><button data-zoom type="button">Zoomer</button><button data-ask type="button">Une question ?</button><button data-com type="button">${eT("vig_mairie")}</button></div>
    ${f&&f.verif?`<div class="soon">${esc(f.verif)}</div>`:""}
    ${f?"":`<div class="soon">${eT("vig_soon")}</div>`}${fnavHTML(it)}`;
-  card.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{const c=b.classList.contains("sv")?".fnav .sv":".fnav .pr"; const v=byId[b.dataset.va], z0=map.getZoom(), c0=map.getCenter(); ouvrir(v); setTimeout(()=>{if(sel===v&&v.layer&&map.getZoom()===z0&&map.getCenter().equals(c0)) cadreNet(v)},950); const z=card.querySelector(c)||card.querySelector(".fnav button"); z&&z.focus({preventScroll:true})});
+  card.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{const c=b.classList.contains("sv")?".fnav .sv":".fnav .pr"; const v=byId[b.dataset.va]; ouvrir(v); assureC(v); const z=card.querySelector(c)||card.querySelector(".fnav button"); z&&z.focus({preventScroll:true})});
   card.scrollTop=0; ajusteCard(); card.classList.add("on"); document.body.classList.add("card-open");
   card.querySelector(".x").onclick=closeCard;
   const pb=card.querySelector(".bigplay"); card.querySelectorAll("#card [data-src]").forEach(b=>b.onclick=()=>playBtn(b,b.dataset.src));
@@ -2364,12 +2371,32 @@ function ldPoints(){const oui=!!sel&&listOpen&&WRITTEN()&&!isAdmin()&&map.getZoo
    Éteinte tant que GC_NOM est vide. Seulement sur le site en ligne (https), jamais sur le Mac.
    Le navigateur qui demande « ne pas me suivre » n'est pas compté. */
 const GC_NOM="novelum";
+/* les appareils de l'équipe : ouvrir la carte une fois avec ?moi=1 et cet appareil n'est plus compté (?moi=0 pour revenir) */
+let PASMOI=false; try{const u=new URL(location.href), m=u.searchParams.get("moi"); if(m==="1") localStorage.setItem("noms.moi","1"); if(m==="0") localStorage.removeItem("noms.moi"); PASMOI=localStorage.getItem("noms.moi")==="1";
+  if(m!==null){u.searchParams.delete("moi"); history.replaceState(null,"",u.pathname+u.search+u.hash); setTimeout(()=>toast(PASMOI?"Cet appareil n’est plus compté dans les visites.":"Cet appareil est de nouveau compté."),1500)}}catch(e){}
 function compter(chemin,titre,evenement){try{
-  if(!GC_NOM||location.protocol!=="https:"||navigator.doNotTrack==="1"||window.doNotTrack==="1") return;
+  if(!GC_NOM||PASMOI||location.protocol!=="https:"||navigator.doNotTrack==="1"||window.doNotTrack==="1") return;
   const u="https:\/\/"+GC_NOM+".goatcounter.com/count?p="+encodeURIComponent(chemin)+"&t="+encodeURIComponent(titre||"")
     +(evenement?"&e=true":"&r="+encodeURIComponent(document.referrer||""))+"&s="+encodeURIComponent(screen.width+","+screen.height+","+(window.devicePixelRatio||1))+"&rnd="+Math.random().toString(36).slice(2);
   if(navigator.sendBeacon) navigator.sendBeacon(u); else (new Image()).src=u}catch(e){}}
 compter(location.pathname||"/","Carte des noms occitans");
+/* l'appli : ouverte avec son icône ; installée (Android et ordinateur le disent).
+   L'iPhone ne le dit pas, mais l'appli y a sa propre mémoire, vide au début : l'accueil jamais montré (noms.ouv, réglage déjà existant) = première ouverture = installation */
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){compter("appli/ouverte","Carte ouverte depuis l’appli",true);
+  let neuve=false; try{neuve=navigator.standalone===true&&localStorage.getItem("noms.ouv")===null}catch(e){} if(neuve) compter("appli/installee","Appli installée",true)}
+window.addEventListener("appinstalled",()=>compter("appli/installee","Appli installée",true));
+/* comment on arrive : lien partagé (marqué ?de=…, lu aussi à travers la petite page p/commune), Facebook (il ajoute fbclid), moteur de recherche, autre site */
+function venue(ref,ici){const R=(()=>{try{return new URL(ref)}catch(e){return null}})(), moi=R&&R.origin===new URL(ici).origin, par=moi&&/\/p\//.test(R.pathname), U=par?R:new URL(ici), h=R&&!moi?R.hostname.replace(/^(www|m|l|lm)\./,""):"", de=U.searchParams.get("de");
+  if(/Instagram/.test(navigator.userAgent)||/instagram\./.test(h)) return "instagram";
+  if(U.searchParams.has("fbclid")||/FBAN|FBAV|FB_IAB/.test(navigator.userAgent)||/facebook\.|^fb\./.test(h)) return "facebook";
+  if(["sms","mail","whatsapp","lien","telephone","bandeau"].includes(de)) return de;
+  if(par) return "partage"; if(moi) return "";
+  if(/(^|\.)(mail|webmail|messagerie|outlook)\d*\.|android\.gm$/.test(h)) return "mail";
+  const s=/(^|\.)(google|bing|duckduckgo|qwant|ecosia|yahoo|lilo)\./.exec(h); return s?s[2]:h||"direct"}
+{const n=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{}, app=matchMedia("(display-mode: standalone)").matches||navigator.standalone, v=venue(document.referrer,location.href);
+  if(v&&!app&&(n.type||"navigate")==="navigate") compter("venue/"+v,"Arrivée : "+v,true);   /* recharger la page ne compte pas ; l'appli est comptée à part */
+  try{const u=new URL(location.href); if(u.searchParams.has("de")){u.searchParams.delete("de"); history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(e){}}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-pdf]"); if(a) compter("document/"+a.dataset.pdf,"PDF ouvert",true)},true);
 const SOUT_N=10, SOUT_JOURS=30;
 function soutienCompte(it){try{
   if(!DON_URL) return; const v=JSON.parse(sessionStorage.getItem("noms.vues")||"[]"); if(v.includes(it.p.id)) return; v.push(it.p.id); sessionStorage.setItem("noms.vues",JSON.stringify(v));
@@ -2383,8 +2410,12 @@ function ajusteCard(){const n=card.querySelector(".fnav"), l=card.querySelector(
   const h=Math.max(84,H-t); card.style.setProperty("--H",h+"px"); card.classList.toggle("tasse",h<160); if(trop()>0) card.classList.add("serre")}
 addEventListener("resize",()=>{if(card.classList.contains("on")) ajusteCard()});
 function LARGE(){return window.innerWidth>860||(window.innerHeight<=480&&window.innerWidth>=480)}
-/* si le navigateur n'a pas joué l'animation, on cadre sans animation */
-function cadreNet(it){const w=LARGE(); map.fitBounds(it.layer.getBounds(),{paddingTopLeft:[30,30],paddingBottomRight:[w?card.offsetWidth+50:30,30],maxZoom:12,animate:false})}
+/* où placer la commune : au milieu de la place laissée par l'étiquette ou la fiche */
+function placeC(){const w=LARGE(), pr=w?(full.classList.contains("on")?full.offsetWidth+40:card.offsetWidth+50):30, pb=w?30:Math.min(window.innerHeight*0.6,card.getBoundingClientRect().height)+20; return {paddingTopLeft:[30,30],paddingBottomRight:[pr,pb],maxZoom:12}}
+/* Précédente / Suivante : si l'animation a été coupée en route, la commune est remise au milieu (sauf si la personne a touché la carte) */
+function assureC(it){const m=map.getContainer(); let touche=false; const t=()=>{touche=true}; ["pointerdown","wheel"].forEach(e=>m.addEventListener(e,t,{passive:true}));
+  setTimeout(()=>{["pointerdown","wheel"].forEach(e=>m.removeEventListener(e,t)); if(touche||sel!==it||!it.layer||listOpen) return; const o=placeC(), v=map._getBoundsCenterZoom(it.layer.getBounds(),o);
+    if(Math.abs(map.getZoom()-v.zoom)>.3||map.latLngToContainerPoint(v.center).distanceTo(map.getSize().divideBy(2))>30) map.fitBounds(it.layer.getBounds(),{...o,animate:false})},950)}
 function cadrer(it,zoom){const wide=LARGE(), gl=gameOpen()&&wide?370:30, pr=wide?(full.classList.contains("on")?full.offsetWidth+40:card.offsetWidth+50):30, pb=wide?30:Math.min(window.innerHeight*0.6,card.getBoundingClientRect().height)+20;
    if(zoom&&it.layer) map.flyToBounds(it.layer.getBounds(),{paddingTopLeft:[gl,30],paddingBottomRight:[pr,pb],duration:0.8,maxZoom:zoom==="fort"?15:12});
    else if(it.layer&&wide&&!enPage()&&!gameOpen()&&window.__entiere&&window.__entiere()){const f=homeFit(); map.flyToBounds(homeB,{...f,paddingTopLeft:[70,f.paddingTopLeft[1]],paddingBottomRight:[pr-20,f.paddingBottomRight[1]],duration:.5})}
@@ -2404,6 +2435,8 @@ function cadrer(it,zoom){const wide=LARGE(), gl=gameOpen()&&wide?370:30, pr=wide
   etire=false},200)})}
 matchMedia("(orientation: portrait)").addEventListener?.("change",()=>setTimeout(()=>{map.invalidateSize(); if(sel&&card.classList.contains("on")) cadrer(sel,true)},350));
 let QK=null;  /* commune trouvée par la recherche : son nom reste écrit tant qu’elle est ouverte */
+/* la première commune que la personne choisit elle-même (carte, recherche, liste) : ni lien reçu, ni hasard, ni « où suis-je » */
+let CHERCHEE=false; function premiere(it){if(CHERCHEE||!it) return; CHERCHEE=true; compter("premiere/"+it.p.id,"Cherchée en premier : "+it.p.fr,true)}
 function choose(it,zoom=true,autoplay=false){if(QK&&QK!==it){QK=null; $("#q").value=""} soutienCompte(it); if(it!==sel) compter("commune/"+it.p.id,it.p.fr,true);
   const prev=sel; sel=it; if(prev&&prev.layer) comLayer.resetStyle(prev.layer); if(prev) relabelOne(prev);
   if(it.layer){comLayer.resetStyle(it.layer); it.layer.bringToFront()}
@@ -2610,7 +2643,7 @@ let ORD=null,ordL="";
 function voisines(it){if(ordL!==LANG||!ORD){ordL=LANG; ORD=items.filter(x=>x.f).sort((a,b)=>nameA(a).localeCompare(nameA(b),"fr"))} const i=ORD.indexOf(it); return i<0?[null,null]:[ORD[i-1]||null,ORD[i+1]||null]}
 function fnavHTML(it){const f=d=>`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`, [p,n]=voisines(it), t=(x,k)=>`<span><small>${esc(T(k))}</small><b${lgT(LANG==="oc")}>${esc(nameA(x))}</b></span>`;
   return p||n?`<nav class="fnav" aria-label="Autres communes, par ordre alphabétique">${p?`<button type="button" class="pr" data-va="${p.p.id}">${f("M15 5l-7 7 7 7")}${t(p,"fiche_prec")}</button>`:""}${n?`<button type="button" class="sv" data-va="${n.p.id}">${t(n,"fiche_suiv")}${f("M9 5l7 7-7 7")}</button>`:""}</nav>`:""}
-function openFull(it,sync){lxFerme(); const vu=new Set();
+function openFull(it,sync){compter("histoire/"+it.p.id,"Histoire du nom ouverte : "+it.p.fr,true); lxFerme(); const vu=new Set();
   const f=it.f; if(!sync) lastFocus=document.activeElement;
   const els=elsT(f).map((e0,i,tt)=>{const r=e0.ref, bas=i<tt.length-1, e=Object.assign({},e0,{disc:rfT(e0.disc,r,bas),hyp:rfT(e0.hyp,r,bas)}); if(r) e.ref=Object.assign({},r,{txt:rfT(r.txt,{p:r.t||r.q,q:r.q},null)}); return e}).map((e,i)=>`<div class="el">
     ${f.els.length>1?`<h3 lang="${e.oc?"oc":"fr"}">${esc(e.oc||e.fr)}</h3>${eauP(e,i)}<div class="sub">${eauP(e,i)?(e.pron?"Prononciation locale "+esc(e.pron):""):esc(e.fr)+(e.pron?" · prononciation locale "+esc(e.pron):"")}</div>`:""}
@@ -2632,14 +2665,14 @@ function openFull(it,sync){lxFerme(); const vu=new Set();
   full.querySelectorAll("[data-play]").forEach(pb=>pb.onclick=()=>playBtn(pb,it.snd[+pb.dataset.play].f));
   {const pf=full.querySelector("[data-playfr]"); if(pf) pf.onclick=()=>playBtn(pf,it.raw.sonfr[0].f)}
   full.querySelectorAll(".fold-h:not(.phl)").forEach(b=>b.onclick=()=>{const o=b.nextElementSibling.classList.toggle("open"); b.setAttribute("aria-expanded",o); const ol=b.nextElementSibling.querySelector(".tl"); if(ol){frise(ol,o); if(o&&full.getBoundingClientRect().bottom-b.getBoundingClientRect().top<330) setTimeout(()=>full.scrollBy({top:b.getBoundingClientRect().top-full.getBoundingClientRect().top-14,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}),180)}});
-  full.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{const t=byId[b.dataset.va], c=b.classList.contains("sv")?".fnav .sv":".fnav .pr"; choose(t); const z=full.querySelector(c)||full.querySelector(".fnav button"); z&&z.focus({preventScroll:true})});
+  full.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{const t=byId[b.dataset.va], c=b.classList.contains("sv")?".fnav .sv":".fnav .pr"; choose(t); if(!enPage()) assureC(t); const z=full.querySelector(c)||full.querySelector(".fnav button"); z&&z.focus({preventScroll:true})});
   full.querySelectorAll("[data-ref]").forEach(b=>b.onclick=()=>{const t=byId[b.dataset.ref]; if(t&&t.f) full.classList.contains("pg")?ouvrir(t):openFull(t)});
   {const m=full.querySelector(".body .mx"); if(m){const c=document.createElement("p"); c.className="mxa"; c.innerHTML=esc(T(document.body.classList.contains("touch")?"mots_tel":"mots_ordi")).replace(/mot souligné/,"<b>$&</b>"); const d=m.closest(".disc"),h=d.previousElementSibling; (h&&h.tagName==="H4"?h:d).before(c)}}
   full.querySelectorAll(".more").forEach(b=>{const d=b.previousElementSibling; if(d.scrollHeight<=d.clientHeight+4){d.classList.remove("cut"); b.remove(); return}
     b.onclick=()=>{const open=d.classList.toggle("cut"); b.textContent=open?T("fiche_lire"):T("fiche_reduire"); b.setAttribute("aria-expanded",!open); lxTab(d)}; lxTab(d)});
   encadreEnvoi(it); miseFiche();
   full.scrollTop=0; const pg=full.classList.contains("pg"); if(!sync) {full.tabIndex=-1; (pg?full:full.querySelector(".x")).focus({preventScroll:true})}
-  if(sel===it&&!pg) shiftForFull(it);
+  if(sel===it&&!pg&&!(sync&&LARGE())) shiftForFull(it); /* commune suivante : cadrer() a déjà tenu compte de la fiche */
 }
 document.addEventListener("pointerdown",e=>{
   if(!full.classList.contains("on")||e.target.closest("#full,#lx,#map,.help")) return;
@@ -2654,7 +2687,7 @@ document.addEventListener("pointerdown",()=>{},true);
 const fullOpen=()=>full.classList.contains("on")&&!full.querySelector("form");
 function restoreAfterFull(){const v=window.__vb0; window.__vb0=null; if(!v) return;
   if(sel&&sel.p.id===v.id) map.flyTo(v.c,v.z,{duration:0.5});
-  else if(sel&&sel.layer){const wide=LARGE(); map.flyToBounds(sel.layer.getBounds(),{paddingTopLeft:[30,30],paddingBottomRight:[wide?390:30,wide?30:card.offsetHeight+20],duration:0.5,maxZoom:16})}}
+  else if(sel&&sel.layer){const wide=LARGE(); map.flyToBounds(sel.layer.getBounds(),{paddingTopLeft:[30,30],paddingBottomRight:[wide?390:30,wide?30:card.offsetHeight+20],duration:0.5,maxZoom:12})}}
 /* Fiche en grand : un clic sur une commune l'ouvre ; « Retour à la carte » (ou le retour du téléphone) la ferme.
    La commune reste coloriée et la carte ne bouge pas. En administration, on garde la vignette. */
 let RET=false;
@@ -2902,7 +2935,7 @@ res.addEventListener("mousedown",e=>e.preventDefault());
 res.addEventListener("click",e=>{const li=e.target.closest("li[data-i]"); if(!li) return; e.stopPropagation(); unlockAudio(); pick(found[+li.dataset.i]); if(TOUCH) q.blur()});
 q.addEventListener("blur",()=>setTimeout(()=>res.classList.remove("on"),150));
 function pick(x){LDDE=false; QK=x.it||(x.ad||x.mt).com||null; clearTimeout(adT); adN++; adWait=false; /* une réponse tardive de l'IGN ne rouvre pas la liste */ res.classList.remove("on"); q.setAttribute("aria-expanded","false"); showMap();
-  if(x.it){q.value=nameA(x.it); ouvrir(x.it,true,true)}
+  premiere(x.it||(x.ad||x.mt||{}).com); if(x.it){q.value=nameA(x.it); ouvrir(x.it,true,true)}
   else if(x.ad){const o=x.ad; q.value=o.fr; choose(o.com,false,false); if(!listOpen){const lb=card.querySelector('[data-list]'); if(lb) lb.click(); else microOn()} map.flyTo([o.lat,o.lon],16,{duration:0.8}); map.once("moveend",()=>{PIN=o; hilite(o,true); const lb=o.lieu&&card.querySelector(`[data-mt="${MT.indexOf(o.lieu)}"]`); if(lb){card.querySelectorAll("[data-mt].on").forEach(x=>x.classList.remove("on")); lb.classList.add("on"); lb.scrollIntoView({block:"nearest"})}})}
   else{const o=x.mt; q.value=LANG==="oc"?o.oc:o.fr; if(o.com){choose(o.com,false,false); if(!listOpen){const lb=card.querySelector('[data-list]'); lb&&lb.click()}}
     map.flyTo([o.lat,o.lon],15,{duration:0.8}); map.once("moveend",()=>{PIN=o; hilite(o,true)})}}
@@ -2927,7 +2960,7 @@ function abcOu(){const h=$("#list").getBoundingClientRect().top+40; let l=""; fo
  for(const n of ["pointerup","pointercancel","lostpointercapture"]) abc.addEventListener(n,()=>{pris=false; abc.classList.remove("tire")});
  abc.addEventListener("click",e=>{const b=e.target.closest("button"); if(b) va(b.dataset.l)});
  li.addEventListener("scroll",()=>{if(!pris&&!att) att=requestAnimationFrame(()=>{att=0; abcOu()})},{passive:true})}
-lst.addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; const it=byId[b.dataset.id]; showMap(); unlockAudio(); ouvrir(it,true,false); if(it.f&&!enPage()) setTimeout(()=>openFull(it),350)});
+lst.addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; const it=byId[b.dataset.id]; premiere(it); showMap(); unlockAudio(); ouvrir(it,true,false); if(it.f&&!enPage()) setTimeout(()=>openFull(it),350)});
 function showMap(){document.body.classList.remove("pageview"); const ip=document.getElementById("info"); ip&&ip.classList.remove("on"); $("#list").classList.remove("on"); $("#pron").classList.remove("on"); $("#vPron").setAttribute("aria-pressed","false"); $("#vMap").setAttribute("aria-pressed","true"); $("#vList").setAttribute("aria-pressed","false"); map.invalidateSize()}
 $("#vMap").onclick=()=>{if(enPage()) retourCarte(); showMap()};
 const CLE=[
@@ -3137,6 +3170,7 @@ function oVa(e){ouv.style.setProperty("--gx",e===oE?"0px":e>oE?"34px":"-34px"); 
 function openHelp(tout,meme){let n=0; help.classList.remove("part"); if(meme) n=oV; else try{n=+localStorage.getItem("noms.ouv")||0; localStorage.setItem("noms.ouv",n+1)}catch(e){n=0} oV=n; oSeul=false; ouv.classList.toggle("seul",oSeul); help.hidden=false; oVa(1); $("#hGo").focus({preventScroll:true})}
 /* en se fermant, la fenêtre rejoint le bouton « Accueil » : on voit où la retrouver */
 function closeHelp(vite){if(help.hidden) return; const m=[...document.querySelectorAll("button.nv[data-mot],.rac [data-mot]")].find(x=>x.offsetWidth)||$(".brand .mini"), a=ouv.getBoundingClientRect(), z=m.getBoundingClientRect(), doux=matchMedia("(prefers-reduced-motion:reduce)").matches; help.hidden=true;
+  if(vite===true){accueilVu=true; setTimeout(proposeApp,900)}
   if(vite!==true){if(!doux&&z.width){ouv.style.setProperty("--px",z.x+z.width/2-a.x-a.width/2+"px"); ouv.style.setProperty("--py",z.y+z.height/2-a.y-a.height/2+"px"); help.classList.add("part");
      setTimeout(()=>{help.classList.remove("part"); m.classList.add("recu"); setTimeout(()=>m.classList.remove("recu"),2400)},640)}
     accueilVu=true; setTimeout(()=>{reperes(); proposeApp()},900)} /* au clavier : on peut taper tout de suite le nom de sa commune */ if(!document.body.classList.contains("touch")) setTimeout(()=>{if(!document.querySelector(".help:not([hidden])")) $("#q").focus()},30)}
@@ -3247,7 +3281,8 @@ $("#lnkLegal").onclick=()=>openInfo("legal");
 $("#infoBack").onclick=()=>showMap();
 $("#helpAgain").onclick=()=>{toggleLayers(false); openHelp(true)};
 const mairies=()=>{if(location.hash==="#mairies") ouvreBox("comBox",null)}; window.addEventListener("hashchange",mairies); setTimeout(mairies,350);
-if(!location.hash) openHelp(); // la fenêtre de bienvenue à chaque ouverture
+if(!location.hash) openHelp(); else{accueilVu=true; setTimeout(proposeApp,900)} // lien partagé : pas d’accueil, mais le bouton « Installer l’appli » quand même
+// la fenêtre de bienvenue à chaque ouverture
 const bt=$("#bigTxt"); let big=null; try{big=localStorage.getItem("noms.big")}catch(e){}
 if(big) {document.body.classList.add("big"); bt.checked=true}
 const gros=()=>document.querySelectorAll("[data-gros]").forEach(b=>{b.setAttribute("aria-pressed",bt.checked); b.textContent=bt.checked?"A−":"A+"; b.title="Texte plus grand"; b.setAttribute("aria-label",b.textContent+" Texte plus grand")}); gros();
