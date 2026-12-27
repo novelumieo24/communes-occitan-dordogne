@@ -1,10 +1,6 @@
+# Aperçu des liens partagés
 User-agent: facebookexternalhit
-User-agent: Facebot
-User-agent: meta-externalfetcher
 Allow: /
 
 User-agent: *
-Allow: /$
-Allow: /p/
-Allow: /img/
 Disallow: /
