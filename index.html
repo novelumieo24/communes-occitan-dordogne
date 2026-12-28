@@ -357,6 +357,8 @@ body.admin #card{top:calc(var(--hh,68px) + 52px)}
 #card .ipa{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
 #card .ipa b{font-size:15.5px;color:var(--ink);font-weight:600}
 #card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+/* origine du nom, en une ou deux phrases (validées dans l’Administration) */
+#card .ori{margin-top:14px;font-size:15px;line-height:1.45;color:var(--slate)}#card .ori b{display:block;color:var(--plum);font-size:15.5px;margin-bottom:2px}#card .ori p{margin:0}
 #card .soon{margin-top:14px;padding:12px 14px;background:var(--bg);border-radius:8px;font-size:13.5px;color:var(--muted)}
 .m-reu h2{margin-bottom:10px;font-size:23px;padding-right:40px}.m-reu ul{list-style:none;margin:0;padding:0}.m-reu li{display:flex;gap:12px;padding:11px 0;border-top:1px solid #E3E6E9;font-size:15px;line-height:1.4;color:#3B4248}.m-reu li:first-child{border-top:0}.m-reu li strong{display:block;color:#14181D;font-weight:700}.m-reu li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;margin-top:1px}.m-reu .o{background:#E9EFCF;color:#4B640C}.m-reu .d{background:#F1E6EC;color:var(--plum)}.m-reu .n{background:#ECEEF0;color:#4D555C}.m-reu .cit{margin:12px 0 16px;padding:13px 15px;background:#F1F3F4;border-radius:10px;font-size:14px;line-height:1.5}.m-reu .cit p{margin:0;font-size:14px;line-height:1.5}.m-reu .cit small{display:block;font-weight:700;color:#5F676D;margin-bottom:3px;font-size:13px}.m-reu .cit .ghost{display:block;margin-top:10px;min-height:44px;font-size:14px}.m-reu #reuAsk{width:100%;justify-content:center}.reu{display:block;margin-top:8px;padding:7px 0;border:0;background:none;color:var(--plum);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .hero .rattach{font-size:14px;margin-bottom:12px;position:relative;z-index:1}@media (min-width:861px){.full .hero .rattach{max-width:min(46%,300px)}}.rattach{display:block;margin-top:5px;font-size:12.5px;font-weight:500;line-height:1.35;color:inherit;opacity:.82}
@@ -1304,6 +1306,8 @@ body.admin .ev{display:none}
 #pub .n{left:5px;top:48px;border-radius:5px;padding:0 5px 2px;font-size:12.5px;line-height:1.25}#pub .n.l{font-size:9.2px;top:50px}#pub .n.x{font-size:7.8px;line-height:1.08;max-width:90px;padding:1px 4px 2px;top:47px}
 #pub .g{left:6px;bottom:6px;font-size:8.5px;border-bottom-width:1.5px;padding-bottom:1px}#pub .c{display:none}#pub .s{display:none;right:-3px;bottom:-4px;width:34px;height:34px;background:none}#pub .s::before{content:"";position:absolute;z-index:-1;inset:7px;border-radius:50%;background:#ffffff2e}#pub .s svg{width:12px;height:12px}#pub .f{right:-3px;top:-3px;width:36px;height:36px;font-size:11px;background:none}#pub .f::before{content:"";position:absolute;z-index:-1;inset:7px;border-radius:50%;background:#14181dcc}
 body:has(#rep:not([hidden])) #pub{display:none}}body.sans-maq .demo,body.sans-maq #full .badge.maq{display:none!important}
+/* téléphone : l'origine du nom et le bouton de l'histoire tiennent sans faire défiler */
+@media (max-width:860px) and (min-height:481px),(max-width:479px){#card:has(.ori),body.admin #card:has(.ori){max-height:max(53vh,310px);max-height:max(53dvh,310px)}#card .ori{font-size:14px;line-height:1.36;margin-top:9px}#card .ori b{font-size:14.5px;margin-bottom:1px}}
 @media (max-width:1079px),(max-height:619px),(pointer:coarse){body.sans-maq #pub{top:calc(var(--hh,156px) + 8px)}}
 @media (max-width:374px) and (max-height:719px),(max-height:655px) and (max-width:1079px),(max-height:655px) and (pointer:coarse),(max-height:619px) and (min-width:1080px){#pub{display:none}}
 
@@ -1386,8 +1390,248 @@ header .seg.lang .long{display:inline!important}header .seg.lang .short{display:
 @media (hover:hover){.fnav button:hover{background:rgba(255,255,255,.08)}}@media (max-width:860px){.fnav button{padding:7px 14px;gap:9px}.fnav b{font-size:14.5px}}
 @media (max-height:480px){.fnav{position:static}}@media print{.fnav{display:none}}
 .foot .copy{display:none}@media (min-width:1200px){.foot .copy{display:inline}.foot .cr{max-width:min(760px,calc(100vw - 540px))!important}}.q-copy{margin:14px 0 0;font-size:12px;line-height:1.5;color:var(--muted);text-align:center}
+/* fenêtre « Télécharger la carte » */
+.m-tel{max-width:430px}.tl-s{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px auto 0;max-width:270px}.tl-s label{cursor:pointer;text-align:center;font-weight:700;font-size:15px}.tl-s input,.tl-f input{position:absolute;opacity:0;pointer-events:none}.tl-s img{display:block;width:100%;height:auto;border-radius:10px;border:3px solid var(--line,#E3E6E9);box-sizing:border-box;margin-bottom:6px}.tl-s input:checked+img{border-color:#88446B}.tl-s input:checked~span{color:var(--plum,#88446B)}
+.tl-f{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.tl-f span{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;min-height:52px;padding:6px 12px;box-sizing:border-box;border:1.5px solid #C9CED3;border-radius:10px;cursor:pointer;line-height:1.25;text-align:left}.tl-f b{font-size:19px;font-weight:800}.tl-f em{font-style:normal;font-weight:700;font-size:14.5px}.tl-f input:checked+span{background:#88446B;border-color:#88446B;color:#fff}.tl-s input:focus-visible+img,.tl-f input:focus-visible+span{outline:3px solid #CBD05D;outline-offset:2px}
+.tl-f label{display:block;margin:0;width:auto;max-width:none}.tl-f span{height:100%}.tl-s span{display:block;text-align:center}.m-tel a#telGo{color:#fff!important}body.nuit .tl-s input:checked~span{color:#F0A3CB}body.nuit .tl-s input:checked+img{border-color:#F0A3CB}body.nuit .tl-f span{border-color:#5A6A9C}body.nuit .tl-f input:checked+span{border-color:#F0A3CB}.m-tel .hgo{display:flex;width:100%;box-sizing:border-box;justify-content:center;margin-top:12px;text-decoration:none}.tl-l{text-align:center;margin:14px 0 0!important;font-size:14.5px}.tl-l a{color:var(--plum,#88446B);font-weight:700}
 </style>
-<div class="demo" data-t="demo" data-tg="Bas de page" data-tl="Bandeau « maquette »">MAQUETTE · données non relues</div>
+<style id="affiche">
+/* carte façon affiche, jour et nuit (28/12/2026). Tout est sous .look ou .nuit : la carte normale n’est pas touchée */
+.look.uni #map{background:linear-gradient(#FDF9F0,#FBF4E6 45%,#F7EDDA)}.look.uni.nuit #map{background:linear-gradient(#131C36,#1D2A4B 45%,#2C3A60)}
+#decor{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1440/165;background:url(img/decor-jour.svg) center bottom/100% auto no-repeat;pointer-events:none}.nuit #decor{background-image:url(img/decor-nuit.svg)}
+@media (max-width:860px){#decor{aspect-ratio:390/84;bottom:70px;background-image:url(img/decor-jour-tel.svg)}#decor:after{content:"";position:absolute;left:0;right:0;top:100%;height:60px;background:#EBE8D7}.nuit #decor:after{background:#25354A}}
+.nuit .leaflet-control-attribution{background:#1C2748cc!important;color:#C9D2EA!important}.nuit .leaflet-control-attribution a{color:#F0A3CB!important}.nuit .m-pied,.nuit #foot{background:#1C2748}
+.look #map .leaflet-map-pane{z-index:1}.look #map .leaflet-control-container{position:relative;z-index:2}
+.uni.jour .nblab span{color:#A58F64}.uni.nuit .nblab span{color:#8D9CC4}
+.uni.nuit .rvlab span{color:#BFE2FF;text-shadow:0 0 3px #17213F,0 0 3px #17213F,0 0 2px #17213F}.uni.jour .rvlab span{color:#134A82}
+.uni.nuit .clab:not(.g-blanc) span{color:#fff;text-shadow:0 0 3px #14202B,0 0 3px #14202B,0 0 2px #14202B,0 0 2px #14202B}
+.nuit{--slate:#17213F;--slate2:#2A3863}
+.nuit .lyrbtn,.nuit .zoom,.nuit .zoom button{background:#22305A!important;color:#fff!important;border-color:#3A4A7A!important}
+.nuit #card{background:#1C2748!important;color:#E8ECF6}.nuit #card .ori{color:#E8ECF6}.nuit #card .ori b{color:#F0A3CB}.nuit #card .ghost{background:#26345F;color:#fff;border-color:#5A6A9C}
+.nuit #card .x,.nuit #card [aria-label^="Fermer"]{background:#E8ECF6!important;color:#17213F!important}
+.uni.nuit .rvlab span{color:#D6ECFF;text-shadow:0 0 2px #17213F,0 0 2px #17213F,0 0 2px #17213F,0 0 3px #17213F,0 0 3px #17213F,0 0 4px #17213F,0 0 5px #17213F}
+@media (max-width:860px){.nuit #decor{background-image:url(img/decor-nuit-tel.svg)}}
+@media (min-width:861px){.look .foot .left{flex-direction:row!important;align-items:center!important;width:auto!important;min-width:0!important;border-radius:22px!important;padding:0 6px 0 8px}.look .foot .partner{padding:5px 8px!important;gap:12px!important}.look .foot .partner>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.look .foot .partner img{height:30px!important;width:auto!important}.look .foot .par-m{border:0!important;width:auto!important;margin:0!important;padding:8px 10px!important;gap:7px;font-size:13px!important;white-space:nowrap;position:relative}.look .foot .par-m:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:1px;background:#D9DCE2}}
+.nuit .foot .cr{background:#1C2748e6!important;color:#C9D2EA!important}.nuit .foot .cr *{color:#C9D2EA!important}.nuit .foot .cr a,.nuit .foot .cr .srcbtn{color:#F0A3CB!important}
+.nuit .foot .cr,.nuit .foot .cr *{transition:none!important;opacity:1!important;text-shadow:none!important;color:#D5DCEF!important}
+.nuit .foot .cr button,.nuit .foot .cr a,.nuit .foot .cr span{color:#D5DCEF!important;-webkit-text-fill-color:#D5DCEF}
+@media (max-width:860px){#decor:after{height:90px!important}}
+@media (max-width:860px) and (max-height:700px){.look #decor{background-image:none!important}.look #decor:after{display:none}}
+@media (min-width:861px){.look #decor{bottom:max(0px,calc(66px - 3.88vw))}#decor:after{content:"";position:absolute;left:0;right:0;top:100%;height:40px;background:#EBE8D7}.nuit #decor:after{background:#25354A}}
+@media (max-width:860px){.look .tools .lyrbtn,.look .tools button{width:33px!important;height:33px!important;min-width:0!important;min-height:0!important;border-radius:9px;position:relative;font-size:13px!important}.look .tools button svg{width:16px!important;height:16px!important}.look .tools button:after{content:"";position:absolute;inset:-4px -7px}
+.look .rac{flex-direction:row!important;align-items:center;width:auto!important;border-radius:17px!important;padding:0 4px!important;height:34px}.look .rac:before,.look .rac:after{display:none!important}.look .rac button{height:34px!important;min-height:0!important;width:auto!important;padding:0 9px!important;font-size:12px!important;background:none!important;border:0!important;border-radius:0!important;white-space:nowrap;gap:5px}.look .rac button svg{width:14px;height:14px}.look .rac .rac-m{border-left:1px solid #D9DCE2!important}}
+.uni.jour .nblab span{color:#7F6635!important}
+.jour .soleil,.nuit .lune{display:none}
+#astre{position:absolute;width:118px;height:118px;background:url(img/astre-jour.svg) center/contain no-repeat;pointer-events:none}.nuit #astre{background-image:url(img/astre-nuit.svg)}
+.nuit #ciel{position:absolute;inset:0 0 34% 0;background:url(img/etoiles.svg) 0 0/900px 420px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+@media (max-width:860px){#astre{width:74px;height:74px}}
+#astre{pointer-events:auto!important;cursor:pointer;border-radius:50%;transition:transform .2s}#astre:hover{transform:scale(1.07)}@media (prefers-reduced-motion:reduce){#astre{transition:none}}
+body:not(.uni) #decor,body:not(.uni) #ciel,body:not(.uni) #astre,body:not(.dess) #decor,body:not(.dess) #ciel,body:not(.dess) #astre{display:none!important}
+body:not(.uni) .leaflet-lk-pane,body:not(.uni) .leaflet-lkfond-pane{display:none}
+body:not(.look) .soleil{display:none}.sans-nuit #astre{cursor:default;pointer-events:none!important}
+body.look.jour.rep-on #map:after{background:rgba(60,50,30,.16)}
+
+@media screen{
+body.nuit #game{background:#1C2748}
+body.nuit #game .ghead{background:#1C2748}
+body.nuit .gans button{background:#1C2748}
+body.nuit .gans button.ok{background:#24315A}
+body.nuit .gans button.ko{background:#24315A}
+body.nuit .gend .big{color:#F0A3CB}
+body.nuit .infopage .wrap{background:#1C2748}
+body.nuit .infopage h3{color:#F0A3CB}
+body.nuit .infopage p{color:#E8ECF6}
+body.nuit .infolinks a{color:#F0A3CB}
+body.nuit .infolinks button{color:#F0A3CB}
+body.nuit .hlink{color:#F0A3CB}
+body.nuit .pnav a{background:#1C2748;color:#E8ECF6}
+body.nuit .pnav a:hover{color:#F0A3CB}
+body.nuit #pron .pson{background:#1C2748;color:#F0A3CB;border:1.5px solid #3A4874}
+body.nuit #pron .pson:hover{background:#24315A}
+body.nuit #pron .pson .pn{color:#F0A3CB}
+body.nuit #pron .pson small{color:#B4BEDA}
+body.nuit .ptab{background:#1C2748}
+body.nuit .ptab th{background:#1C2748}
+body.nuit .ptab .api{color:#F0A3CB}
+body.nuit .ptab .obs{color:#B4BEDA}
+body.nuit .hbox{background:#1C2748}
+body.nuit .pays{background:#1C2748}
+body.nuit .pays button{color:#E8ECF6}
+body.nuit .pays button[aria-pressed=true]{color:#F0A3CB}
+body.nuit .fbtn{color:#E8ECF6}
+body.nuit .howread{color:#F0A3CB}
+body.nuit .fold-h{color:#F0A3CB}
+body.nuit .fold-h:hover{color:#F0A3CB}
+body.nuit #lst .nmt{color:#F0A3CB}
+body.nuit .results{background:#1C2748}
+body.nuit #layers{background:#1C2748}
+body.nuit .play .bars i{background:#1C2748}
+body.nuit .ghost{background:#1C2748;border:1.5px solid #7F8DB8}
+body.nuit .kick{color:#F0A3CB}
+body.nuit #card{background:#1C2748}
+body.nuit #card .ori{color:#E8ECF6}
+body.nuit #card .ori b{color:#F0A3CB}
+body.nuit .m-reu li{color:#E8ECF6;border-top:1px solid #3A4874}
+body.nuit .m-reu li strong{color:#E8ECF6}
+body.nuit .m-reu .o{background:#24315A;color:#F0A3CB}
+body.nuit .m-reu .d{background:#24315A;color:#F0A3CB}
+body.nuit .m-reu .n{background:#24315A;color:#B4BEDA}
+body.nuit .m-reu .cit{background:#24315A}
+body.nuit .m-reu .cit small{color:#B4BEDA}
+body.nuit .reu{color:#F0A3CB}
+body.nuit .full{background:#1C2748}
+body.nuit .full h4{color:#F0A3CB}
+body.nuit .tl li:before{background:#1C2748}
+body.nuit .tl .d{color:#F0A3CB}
+body.nuit .disc{color:#E8ECF6}
+body.nuit .peau-t{color:#B4BEDA}
+body.nuit .disc b{color:#E8ECF6}
+body.nuit .more{color:#F0A3CB}
+body.nuit .ed label{color:#F0A3CB}
+body.nuit .ed input,body.nuit .ed textarea{background:#1C2748}
+body.nuit .txg{background:#1C2748}
+body.nuit #list li button{background:#1C2748}
+body.nuit .legend{background:#1C2748}
+body.nuit .adminlink{color:#F0A3CB}
+body.nuit #map{background:#24315A}
+body.nuit .chip{background:#1C2748}
+body.nuit .hiring i{border:3px solid #3A4874}
+body.nuit .me-dot{border:3px solid #3A4874}
+body.nuit .placemsg button{border:1.5px solid #3A4874}
+body.nuit .ed select{background:#1C2748}
+body.nuit .ghost.danger{color:#F0A3CB}
+body.nuit .srcbtn{color:#F0A3CB}
+body.nuit .qrbox,body.nuit .appcard{background:#1C2748}
+body.nuit .qrbox b{color:#F0A3CB}
+body.nuit .asklink{color:#F0A3CB}
+body.nuit .askform label{color:#F0A3CB}
+body.nuit .askform input,body.nuit .askform select,body.nuit .askform textarea{background:#1C2748}
+body.nuit .askerr{color:#F0A3CB}
+body.nuit .soutlivre{background:#24315A}
+body.nuit .soutlivre b{color:#F0A3CB}
+body.nuit .soutlivre em{color:#F0A3CB}
+body.nuit .soutdon{color:#E8ECF6}
+body.nuit .apchapo{color:#E8ECF6!important}
+body.nuit .aplist li{color:#E8ECF6}
+body.nuit .doncard{border:1.5px solid #3A4874}
+body.nuit .donhead{color:#F0A3CB}
+body.nuit .doncard p{color:#E8ECF6}
+body.nuit .donhelp-t .donhelp{color:#F0A3CB}
+body.nuit .bookcard{background:#24315A}
+body.nuit .bookcard svg{color:#F0A3CB}
+body.nuit .bookcard b{color:#F0A3CB}
+body.nuit .bookcard em{color:#F0A3CB}
+body.nuit .bookcard:hover{background:#1C2748}
+body.nuit .donline a{color:#F0A3CB}
+body.nuit .donhelp{color:#F0A3CB}
+body.nuit .m-lead{color:#E8ECF6}
+body.nuit .m-ok{background:#24315A!important}
+body.nuit .m-ok li::before{color:#F0A3CB}
+body.nuit .m-sig a{color:#F0A3CB}
+body.nuit .m-lnk{color:#F0A3CB}
+body.nuit .m-et{background:#24315A}
+body.nuit .m-et i{color:#F0A3CB}
+body.nuit .m-bl p{color:#E8ECF6}
+body.nuit .m-chez{background:#24315A;color:#F0A3CB}
+body.nuit .m-pou figcaption i{color:#F0A3CB}
+body.nuit .m-sig button{color:#F0A3CB}
+body.nuit .hbox .m-st .tch{background:#24315A;color:#E8ECF6}
+body.nuit .pha{border:1.5px solid var(--line,#3A4874)}
+body.nuit .pha legend{color:#F0A3CB}
+body.nuit .pha summary{color:#F0A3CB}
+body.nuit #parAid{background:#24315A}
+body.nuit .m-et button{color:#F0A3CB}
+body.nuit .evite{background:#1C2748;color:#E8ECF6}
+body.nuit .m-deux .m-bl{background:#1C2748}
+body.nuit .m-bc select{background:#1C2748;color:#E8ECF6}
+body.nuit .m-tel{background:#24315A}
+body.nuit .m-tel a,body.nuit .m-tl a{color:#F0A3CB}
+body.nuit .tl li.auj .f{color:#F0A3CB}
+body.nuit #phoBox .phmerci svg{color:#F0A3CB}
+body.nuit #phoBox .phz{color:#F0A3CB}
+body.nuit #phoBox .phz.ok span{background:#1C2748}
+body.nuit #card.ph .x{background:#1C2748}
+body.nuit .phpas{color:#E8ECF6}
+body.nuit #phoBox .pht label.phk.sec{background:#1C2748;color:#F0A3CB}
+body.nuit #phoBox .phz.sur{background:#1C2748}
+body.nuit .hiring.rond i:after{background:#1C2748}
+body.nuit .full .ldc{background:#1C2748}
+body.nuit .full .ldc h4{color:#E8ECF6!important}
+body.nuit .full .ldc p{color:#B4BEDA}
+body.nuit .ldq{background:#1C2748}
+body.nuit .ldl li{border-bottom:1px solid #3A4874}
+body.nuit .ldl .ldn b{color:#F0A3CB!important}
+body.nuit .ldl .ldn span{color:#B4BEDA}
+body.nuit #card .pts{border-top:1px solid var(--line,#3A4874)}
+body.nuit #card .pts button:hover{color:#F0A3CB}
+body.nuit #card .hd .pan em svg,body.nuit .full .hero>.pan em svg,body.nuit .full.pg .hero>.pan em svg{color:#E8ECF6}
+body.nuit .mx.on{background:#24315A;color:#F0A3CB}
+body.nuit .mxa{color:#B4BEDA}
+body.nuit .mxa b{color:#F0A3CB}
+body.nuit .ev .ma i,body.nuit .ev .au i,body.nuit .ev .co i{background:#1C2748!important}
+body.nuit #banQ{background:#1C2748;color:#E8ECF6}
+body.nuit #banL button{background:#1C2748;color:#E8ECF6;border-bottom:1px solid #3A4874}
+body.nuit #banL button:hover,body.nuit #banL button:focus-visible{background:#24315A}
+body.nuit #banL button i{color:#B4BEDA}
+body.nuit .dem .nv{background:#1C2748}
+body.nuit .dem .nv button{background:#1C2748}
+body.nuit .dem .dt small{color:#F0A3CB}
+body.nuit #insIos li.la{background:#24315A}
+body.nuit .dem[data-v=part] .ba{background:#24315A;border-top:1px solid #3A4874}
+body.nuit .dem[data-v=part] .ba>i{color:#E8ECF6}
+body.nuit .dem[data-v=part] .ba>i:nth-child(2){background:#1C2748;color:#E8ECF6}
+body.nuit .dem[data-v=part] .ba:after{border:2px solid #7F8DB8}
+body.nuit .dem[data-v=haut] .ba{background:#24315A}
+body.nuit .dem[data-v=haut] .ba>i:nth-child(2){background:#1C2748}
+body.nuit .dem .fe{background:#24315A}
+body.nuit .dem .fe .te small{color:#B4BEDA}
+body.nuit .dem .ls{background:#1C2748}
+body.nuit .dem .aj{background:#24315A}
+body.nuit .dem .aj .te i{background:#1C2748}
+body.nuit .dem .aj .ca{background:#1C2748}
+body.nuit .dem .aj .ca small{color:#B4BEDA}
+body.nuit .dem[data-e="5"] .hb{background:#1C2748}
+body.nuit .dem .do{border:3px solid #3A4874!important}
+body.nuit .dem.tp .ok{background:#2D3B69}
+body.nuit .dem .ro i{background:#1C2748}
+body.nuit .dem .aj .we{background:#1C2748}
+body.nuit .dem .aj .we u:after{background:#1C2748}
+body.nuit .dem[data-v=and] .mn{background:#1C2748}
+body.nuit .dem[data-v=and] .aj{background:#1C2748}
+body.nuit .dem .aj .bo>*{color:#F0A3CB}
+body.nuit .dem[data-v=and] .ch{background:#1C2748;color:#B4BEDA}
+body.nuit .dem[data-v=and][data-e="5"] .hb{background:#1C2748}
+body.nuit .tut{background:#24315A}
+body.nuit .quel button{background:#1C2748}
+@media (max-width:860px) and (min-height:481px){body.nuit #list li.let{color:#F0A3CB}
+body.nuit #list.on~#abc{background:#1C2748}
+body.nuit #abc button{color:#F0A3CB}}
+@media (max-width:1180px),(max-height:480px){body.nuit .attr{color:#E8ECF6}}
+@media (min-width:1181px){body.nuit.big .attr{color:#E8ECF6}}
+@media (max-width:860px) and (min-height:481px),(max-width:479px){body.nuit .poi i,body.nuit .tir{background:#1C2748}}
+}
+
+@media screen{html.nuit0,html.nuit0 body{background:#141D38;color-scheme:dark}
+body.nuit{--bg:#141D38;--ink:#E8ECF6;--muted:#B4BEDA;--line:#3A4874;--plum-l:#33294A;--shadow:0 12px 32px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3)}
+body.nuit .search{--ink:#252A32;--muted:#5F676D;--line:#E3E6E9;color:#252A32;color-scheme:light}}
+.sans-nuit [data-nuit]{display:none!important}
+@media screen{body.nuit .foot .cr .infolinks button,body.nuit .foot .infolinks button,body.nuit .infolinks button,body.nuit .foot .cr a{color:#D5DCEF!important;-webkit-text-fill-color:#D5DCEF!important}}
+@media screen{body.nuit #card .x,body.nuit #card [aria-label^="Fermer"]{background:#E8ECF6!important;color:#17213F!important}
+body.nuit #map{--ink:#252A32;--muted:#5F676D;--line:#E3E6E9;color:#252A32}
+body.nuit #quiBox img{background:#fff;border-radius:10px;padding:5px;box-sizing:content-box}
+body.nuit #parCo,body.nuit .infopage a:not([class]),body.nuit .hbox a:not([class]){color:#F0A3CB}}
+@media screen{body.nuit .results{--ink:#E8ECF6;--muted:#B4BEDA;--line:#3A4874;color:#E8ECF6;color-scheme:dark}
+body.nuit .foot .left,body.nuit .rac{background:#22305A!important;color:#E8ECF6}body.nuit .foot .par-m,body.nuit .rac button{color:#E8ECF6!important;background:none!important}body.nuit .foot .par-m:before{background:#4A5A8C!important}body.nuit .rac .rac-m{border-left-color:#4A5A8C!important}
+body.nuit .foot .partner{background:#DDE2EC!important;border-radius:15px}body.nuit .foot .partner img{mix-blend-mode:multiply}
+body.nuit #abc button.on,body.nuit #abc button[aria-current]{color:#fff!important}
+body.nuit:not(.uni) #map{background:#F2F3F4}body.nuit #help .o{--b:#17213F}}
+@media (max-width:860px) and (prefers-reduced-motion:no-preference){body.nuit .rac{box-shadow:0 2px 10px rgba(0,0,0,.4)}}
+.look .rac .rac-m:before{display:none!important}
+@media screen{body.nuit .foot .par-m i{color:#CBD05D!important}}
+@media screen and (max-width:860px){body.nuit .foot .left{background:none!important}}
+</style>
+<script>try{if(localStorage.getItem("noms.nuit")==="1")document.documentElement.classList.add("nuit0")}catch(e){}</script>
+<div class="demo" style="display:none" data-t="demo" data-tg="Bas de page" data-tl="Bandeau « maquette »">MAQUETTE · données non relues</div>
 
 <a class="evite" id="evite" href="#q">Aller à la recherche</a>
 <header>
@@ -1437,7 +1681,7 @@ header .seg.lang .long{display:inline!important}header .seg.lang .short{display:
 <h3>Français ou occitan</h3><p>Le bouton « Français / Occitan » change la langue des noms sur la carte, du titre et des listes.</p>
 <h3>Les couleurs de la carte</h3><p>Chaque commune est coloriée selon son pays : Périgord vert, blanc, pourpre ou noir.</p>
 <h3>La liste et la prononciation</h3><p>L’onglet « Liste » donne toutes les communes par ordre alphabétique. L’onglet « Prononciation » explique comment se lisent les signes entre crochets, par exemple [rɒ'ʐa].</p>
-<h3>Télécharger la carte</h3><p>Le bouton avec une flèche vers le bas, à droite, ou le lien « Télécharger la carte (PDF) » en bas, donnent toute la carte au format PDF : les 558 communes avec leur nom occitan et leur nom français, coloriées par pays. Elle est prévue pour une affiche A0 (84 × 119 cm) et reste nette quand on zoome ; elle s’imprime aussi en A1 ou A2.</p>
+<h3>Télécharger la carte</h3><p>Le bouton avec une flèche vers le bas, à droite, propose la carte claire ou sombre, avec tous les noms occitans des communes : de la petite feuille A5 à la grande affiche A0.</p>
 <h3>Zoomer et se déplacer</h3><p>Molette de la souris ou boutons + et −, glisser pour se déplacer ; sur téléphone, pincer avec deux doigts. Le bouton aux quatre coins revient à toute la Dordogne.</p><h3>Fonds de carte</h3><p>Le bouton des couches (feuilles superposées) permet de choisir le fond : carte simple, plan IGN, satellite ou carte occitane d’OpenStreetMap. On y trouve aussi « Texte plus grand ».</p>
 <h3>Lieux-dits et rues en occitan</h3><p>Dans la fiche d’une commune, « Les voir sur la carte » montre ses lieux-dits, hameaux et rues qui ont un nom occitan. Choisir un nom dans la liste l’entoure sur la carte.</p>
 <h3>Me localiser</h3><p>Le bouton « Me localiser », dans la case de recherche, montre où vous êtes et ouvre votre commune (le navigateur vous demande d’abord l’autorisation ; votre position n’est envoyée nulle part).</p></div>
@@ -1481,7 +1725,7 @@ header .seg.lang .long{display:inline!important}header .seg.lang .short{display:
 <h3>Hébergement</h3><p>La carte (carte.novelum-ieo24.fr) est hébergée par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (support.github.com). Le site novelum-ieo24.fr est hébergé par Wix.com.</p>
 <h3>Contenus et droits</h3><p>Noms occitans des communes, prononciations notées, formes anciennes et explications : Jean Roux, <i>Dictionnaire toponymique des communes de Dordogne</i>, édition préparée par Jean-Louis Lévêque et Etienne Roux, © Novelum – IEO Perigòrd et Lo Congrès permanent de la lenga occitana, 2020. Vous pouvez reprendre librement les noms occitans, et le texte d’une commune en entier, sans le modifier et en citant la source. Pour plusieurs communes ou un usage commercial, demandez l’autorisation à Novelum. La présentation et le programme de ce site (hors logiciels libres, comme Leaflet) : © Novelum – IEO Perigòrd ; ils ne peuvent pas être copiés sans autorisation. Vous voyez une erreur ? Écrivez-nous, nous vérifierons. Novelum n’est pas responsable du contenu des autres sites vers lesquels la carte renvoie.</p>
 <p>Enregistrements sonores : réalisés par l’Agence culturelle départementale Dordogne-Périgord et Novelum – IEO Perigòrd pour le premier site des noms occitans des communes (Conseil général de la Dordogne, 2009). Les personnes enregistrées ne sont pas nommées ; leurs voix ne peuvent pas être réutilisées sans autorisation.</p>
-<p>Contours des communes : IGN et INSEE, Licence Ouverte (Etalab). Fonds de carte : IGN Géoplateforme ; OpenStreetMap et rendu occitan d’OpenStreetMap. Lieux-dits, rues et rivières en occitan : © contributeurs d’OpenStreetMap, licence ODbL.<br>Les logos de WhatsApp, Facebook et Instagram appartiennent à leurs propriétaires. Ils servent seulement aux boutons de partage : ces sociétés ne sont pas partenaires de la carte.<br>À télécharger : <a href="carte-noms-occitans-dordogne.pdf" data-pdf="carte" target="_blank" rel="noopener">la carte (PDF)</a>.</p>
+<p>Contours des communes : IGN et INSEE, Licence Ouverte (Etalab). Fonds de carte : IGN Géoplateforme ; OpenStreetMap et rendu occitan d’OpenStreetMap. Lieux-dits, rues et rivières en occitan : © contributeurs d’OpenStreetMap, licence ODbL.<br>Les logos de WhatsApp, Facebook et Instagram appartiennent à leurs propriétaires. Ils servent seulement aux boutons de partage : ces sociétés ne sont pas partenaires de la carte.<br>À télécharger : <button type="button" class="m-lnk" data-ouvre="telBox">la carte</button>.</p>
 <h3>Explication des mots</h3><p>Les explications des mots soulignés viennent du <i>Dictionnaire toponymique des communes de Dordogne</i>, du <a href="https://fr.wiktionary.org/" target="_blank" rel="noopener">Wiktionnaire</a> et de <a href="https://fr.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>). La source est indiquée sous chacune ; « […] » signale une coupe.</p>
 <h3 id="legPho">Crédits photos</h3><p>Las Servas et plaça dau Coderc, Nicolas Peuch / Novelum – IEO Perigòrd. <a href="https://commons.wikimedia.org/wiki/File:Grignols_24_panneau_oc.jpg" target="_blank" rel="noopener">Panneau de Grignols</a>, <a href="https://commons.wikimedia.org/wiki/File:Limeuil_panneau_oc.jpg" target="_blank" rel="noopener">de Limeuil</a>, <a href="https://commons.wikimedia.org/wiki/File:Le_Bugue_panneau_oc.jpg" target="_blank" rel="noopener">du Bugue</a>, <a href="https://commons.wikimedia.org/wiki/File:Vergt_panneau_oc.jpg" target="_blank" rel="noopener">de Vergt</a> et <a href="https://commons.wikimedia.org/wiki/File:La_Roque-Gageac_panneau.jpg" target="_blank" rel="noopener">panneau de La Roque-Gageac</a> : Père Igor, Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, photos recadrées. Les autres photos de panneaux viennent aussi de Wikimedia Commons (Père Igor, Cjp24, Wouter Engler et Renhour48) : l’auteur, la licence et le lien vers la photo d’origine sont indiqués en bas de la fiche de chaque commune.</p><p>Photos du petit carré « Pourquoi ça s’appelle… ? » (Wikimedia Commons, recadrées) : <a href="https://commons.wikimedia.org/wiki/File:Portrait_columba_livia_dove.jpg" target="_blank" rel="noopener">pigeon</a> (Retro Lenses, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Proumeyssac-3.JPG" target="_blank" rel="noopener">grotte de Proumeyssac</a> (TwoWings, domaine public), <a href="https://commons.wikimedia.org/wiki/File:Hierophis_Viridiflavus.jpg" target="_blank" rel="noopener">couleuvre</a> (S. Sepp, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:La_Tour-Blanche_ch%C3%A2teau_donjon.jpg" target="_blank" rel="noopener">donjon de La Tour-Blanche</a> (Père Igor, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:B%C3%A4ver_n%C3%A4rbild.jpg" target="_blank" rel="noopener">castor</a> (Tjustorparn, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:2006-11-16Castanea_sativa01.jpg" target="_blank" rel="noopener">châtaignes</a> (Wildfeuer, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>).</p>
 <h3 id="legCon">Photos envoyées par les visiteurs</h3><p>En envoyant une photo, vous certifiez en être l’auteur ou l’autrice, et être majeur(e) ou avoir l’accord de vos parents. Conditions du 25 décembre 2026 :</p><ul><li><b>Votre photo reste à vous.</b> Vous autorisez Novelum – IEO Perigòrd à l’utiliser gratuitement, sans exclusivité : vous pouvez l’utiliser ailleurs comme vous voulez.</li>
@@ -1490,7 +1734,7 @@ header .seg.lang .long{display:inline!important}header .seg.lang .short{display:
 <li><b>Durée :</b> tant que la carte existe, dix ans au plus, dans le monde entier puisque la carte est sur internet.</li>
 <li><b>Votre nom :</b> il est affiché comme vous l’avez choisi. Votre nom et votre e-mail sont gardés avec la photo, comme preuve de votre accord.</li>
 <li><b>Vous changez d’avis ?</b> Écrivez à novelum.ieo24@free.fr : nous retirons la photo de la carte. Les images déjà partagées par d’autres personnes ne peuvent pas être rappelées.</li></ul><h3 id="legDon">Données personnelles</h3><p>Le site ne demande aucun compte. Il ne recueille de données personnelles que si vous nous écrivez avec le formulaire. La position utilisée par « Me localiser », si vous l’autorisez, reste dans votre navigateur. Quand vous cherchez une rue, le texte tapé est envoyé au service d’adresses de l’IGN (Géoplateforme) pour la trouver ; rien d’autre n’est transmis. Les formulaires « Une question, une remarque ? », « Demander une étude toponymique » et « Demander des panneaux d’entrée de bourg » envoient votre message par e-mail à Novelum – IEO Perigòrd, par l’intermédiaire du service d’envoi Web3Forms (société Web3Creative, en Inde, avec des serveurs aux États-Unis). Ce service garde une copie du message et des données techniques d’envoi, comme l’adresse IP, pendant trois ans au plus. Novelum – IEO Perigòrd est responsable de ces données et s’en sert seulement pour vous répondre, ce qui est son intérêt légitime ; elles ne sont ni publiées ni cédées. Novelum garde vos messages un an au plus après notre dernier échange, puis les efface. Seule exception : une demande de panneaux est transmise au Département de la Dordogne, qui les prend en charge. Votre nom et votre e-mail sont facultatifs, sauf l’e-mail pour une demande d’étude, et le nom et l’e-mail pour une demande de panneaux. Si vous préférez, écrivez-nous directement par e-mail. Vous pouvez demander à voir vos données, à les corriger ou à les effacer, ou vous opposer à leur utilisation : nous vous répondons dans un délai d’un mois. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr). Pour exercer vos droits ou poser une question : <a href="mailto:novelum.ieo24@free.fr">novelum.ieo24@free.fr</a>.</p><p>Le formulaire « Ajouter la photo du panneau bilingue » envoie votre photo, votre prénom, votre nom et, si vous le donnez, votre e-mail à Novelum – IEO Perigòrd, par les services de Google (Drive et Gmail). Web3Forms nous prévient de son arrivée : il reçoit le nom de la commune et les données techniques d’envoi, comme l’adresse IP, mais ni la photo, ni votre nom, ni votre e-mail. Votre nom n’apparaît sur la carte que si vous le choisissez. La photo est publiée avec votre accord ; vous pouvez le retirer à tout moment en nous écrivant, et nous l’enlevons.</p>
-<h3>Cookies</h3><p><span data-gc-off hidden></span><span data-gc-on hidden>Le site n’utilise aucun cookie. Pour savoir combien de personnes le consultent, il compte les visites, les communes et les histoires ouvertes, les écoutes, les partages, les documents téléchargés, les ouvertures et les installations de l’appli, le type d’appareil, le pays ou la région et la façon d’arriver sur la carte (autre site, lien reçu par SMS, par mail…), de façon anonyme, avec GoatCounter (service européen) : aucune donnée n’est enregistrée sur votre appareil, votre adresse IP n’est pas conservée, et les visiteurs qui demandent à « ne pas être suivis » ne sont pas comptés.</span> Il garde seulement, dans votre navigateur, quelques réglages pratiques : la langue choisie, « texte plus grand », les messages déjà vus et, tant que la carte n’est pas publique, la clé tirée de votre code d’accès. Il y garde aussi une copie de la carte, pour qu’elle s’ouvre sans réseau. Ces réglages ne servent qu’à vous et ne sont transmis à personne ; vous pouvez les effacer depuis les réglages de votre navigateur. C’est pourquoi aucun bandeau de consentement n’est affiché.</p>
+<h3>Cookies</h3><p><span data-gc-off hidden></span><span data-gc-on hidden>Le site n’utilise aucun cookie. Pour savoir combien de personnes le consultent, il compte les visites, les communes et les histoires ouvertes, les écoutes, les partages, les documents téléchargés, les ouvertures et les installations de l’appli, le type d’appareil, le pays ou la région et la façon d’arriver sur la carte (autre site, lien reçu par SMS, par mail…), de façon anonyme, avec GoatCounter (service européen) : aucune donnée n’est enregistrée sur votre appareil, votre adresse IP n’est pas conservée, et les visiteurs qui demandent à « ne pas être suivis » ne sont pas comptés.</span> Il garde seulement, dans votre navigateur, quelques réglages pratiques : la langue choisie, « texte plus grand », le choix clair ou sombre, les messages déjà vus et, tant que la carte n’est pas publique, la clé tirée de votre code d’accès. Il y garde aussi une copie de la carte, pour qu’elle s’ouvre sans réseau. Ces réglages ne servent qu’à vous et ne sont transmis à personne ; vous pouvez les effacer depuis les réglages de votre navigateur. C’est pourquoi aucun bandeau de consentement n’est affiché.</p>
 <p>La page est envoyée par GitHub (États-Unis) et les fonds de carte par les serveurs de l’IGN et d’OpenStreetMap : ils reçoivent donc, comme pour tout site, l’adresse technique (IP) de votre appareil.</p>
 <h3>Accessibilité</h3><p>La carte n’a pas encore fait l’objet d’un audit officiel d’accessibilité (RGAA). Toutes les communes sont aussi accessibles sans la carte, avec la recherche et la liste. Le bouton « A+ » agrandit le texte, et presque toutes les prononciations sont aussi écrites. Si quelque chose vous empêche d’utiliser le site, écrivez-nous à <a href="mailto:novelum.ieo24@free.fr">novelum.ieo24@free.fr</a> : nous vous enverrons l’information autrement.</p></div>
   </div></section>
@@ -1533,11 +1777,12 @@ header .seg.lang .long{display:inline!important}header .seg.lang .short{display:
   <button type="button" class="m-lnk" data-legal>Vos données, en clair</button>
 </form></div>
 <div class="tools">
-  <a class="lyrbtn" id="pdfBtn" href="carte-noms-occitans-dordogne.pdf" data-pdf="carte" target="_blank" rel="noopener" aria-label="Télécharger la carte en PDF (format A3)" title="Télécharger la carte en PDF"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg></a>
+  <button type="button" class="lyrbtn" id="pdfBtn" data-ouvre="telBox" aria-haspopup="dialog" aria-label="Télécharger la carte" title="Télécharger la carte"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg></button>
   <button class="lyrbtn" id="fsBtn" aria-label="Plein écran" title="Plein écran"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
   <button class="lyrbtn" id="rndBtn" aria-label="Une commune au hasard" title="Une commune au hasard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></button>
   <button class="lyrbtn" id="geoBtn" aria-label="Me localiser" title="Me localiser"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
   <button class="lyrbtn gros" type="button" data-gros aria-pressed="false" aria-label="A+ Texte plus grand" title="Texte plus grand">A+</button>
+  <button class="lyrbtn" id="lkb" type="button" data-nuit aria-label="Passer en sombre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="lune" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><g class="soleil"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
   <button class="lyrbtn" id="lyrBtn" aria-expanded="false" aria-controls="layers" aria-label="Couches de la carte" title="Couches"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg></button>
   <div class="zoom" role="group" aria-label="Zoom">
     <button id="zi" aria-label="Zoomer">+</button>
@@ -1619,6 +1864,10 @@ header .seg.lang .long{display:inline!important}header .seg.lang .short{display:
 <div class="par-r"><button type="button" id="parIn"><i style="background:linear-gradient(45deg,#F9A825,#E1306C 50%,#833AB4)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".9" fill="#fff"/></svg></i>Instagram</button><a id="parFb" target="_blank" rel="noopener"><i style="background:#1877F2"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13.6 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.6 1.6-1.6h1.7V3.3c-.3 0-1.3-.1-2.4-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.6V13h2.8v8z"/></svg></i>Facebook</a><a id="parWa" target="_blank" rel="noopener"><i style="background:#1FA855"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.300 19z"/><path d="M9.300 8.500c-.6 2.800 3 6.500 6 6l.4-1.600-2-1-1 .9c-.9-.4-1.600-1.100-2-2l.9-1-.9-1.900z" fill="#fff" stroke="none"/></svg></i>WhatsApp</a><a id="parSm"><i style="background:#2E8B57"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.500h16v11h-9l-4.500 3.500v-3.500H4z"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.6"/></svg></i>SMS</a><a id="parMa"><i style="background:var(--plum,#87436A)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M4 7.500l8 6 8-6"/></svg></i>Mail</a><button type="button" id="parDl"><i style="background:var(--slate)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/></svg></i>Enregistrer</button><button type="button" id="parCo">Copier le lien</button></div>
 <div id="parAid" role="status" hidden><b>L’image est enregistrée sur votre ordinateur.</b><span>Sur Instagram, cliquez sur « Créer » (+), puis glissez l’image. Elle est dans vos téléchargements.</span><a class="play" href="https://www.instagram.com/" target="_blank" rel="noopener">Ouvrir Instagram</a></div>
 </div></div>
+<div id="telBox" class="help" role="dialog" aria-modal="true" aria-labelledby="telT" hidden><div class="hbox m-box m-tel"><button type="button" class="askx" data-ferme aria-label="Fermer">✕</button><h2 id="telT">Télécharger la carte</h2>
+<div class="tl-s" role="radiogroup" aria-label="Couleurs"><label><input type="radio" name="tls" value="claire" checked><img src="telecharger/apercu-claire.jpg" alt="" width="360" height="509" loading="lazy"><span>Claire</span></label><label><input type="radio" name="tls" value="sombre"><img src="telecharger/apercu-sombre.jpg" alt="" width="360" height="509" loading="lazy"><span>Sombre</span></label></div>
+<div class="tl-f" role="radiogroup" aria-label="Format"><label><input type="radio" name="tlf" value="A5"><span><b>A5</b><em>15 × 21 cm</em></span></label><label><input type="radio" name="tlf" value="A4" checked><span><b>A4</b><em>21 × 30 cm</em></span></label><label><input type="radio" name="tlf" value="A3"><span><b>A3</b><em>30 × 42 cm</em></span></label><label><input type="radio" name="tlf" value="A2"><span><b>A2</b><em>42 × 59 cm</em></span></label><label><input type="radio" name="tlf" value="A1"><span><b>A1</b><em>59 × 84 cm</em></span></label><label><input type="radio" name="tlf" value="A0"><span><b>A0</b><em>84 × 119 cm</em></span></label></div>
+<a class="play hgo" id="telGo" data-pdf="carte" download>Télécharger (PDF)</a><p class="tl-l"><a data-pdf="liste" href="liste-communes-francais-occitan.pdf" target="_blank" rel="noopener">La liste des communes (PDF, 2 pages A4)</a></p></div></div>
 <div id="lisBox" class="help" role="dialog" aria-modal="true" aria-labelledby="lisT" hidden><div class="hbox m-box m-ma"><button type="button" class="askx" data-ferme aria-label="Fermer">✕</button><h2 id="lisT">Études toponymiques réalisées</h2>
 <p class="m-p" id="etuEx"></p><ul id="etuListe"></ul>
 <button type="button" class="play hgo" data-etude>Demander une étude</button><button type="button" class="m-lnk" data-retour>← Retour</button></div></div>
@@ -1695,7 +1944,7 @@ header .seg.lang .long{display:inline!important}header .seg.lang .short{display:
 <section id="full" class="full" role="dialog" aria-modal="true" aria-labelledby="ft"></section>
 
 <div id="app" role="region" aria-label="Installer l’appli" hidden><button type="button" class="ap-i"><img src="img/icone-192.png" alt="" width="26" height="26"><span data-t="app_court" data-tg="Bas de page" data-tl="Bouton de l’appli (téléphone)">Installer l’appli</span></button></div>
-<div id="rep" role="note" aria-label="Pour se repérer" hidden><span data-v=".search" data-c="h" data-t="rep_cherche" data-tg="Étiquettes de la première visite" data-tl="Recherche">Cherchez une commune</span><span data-v="carte" data-c="h" data-t="rep_carte" data-tg="Étiquettes de la première visite" data-tl="Carte">Choisissez une commune pour voir et écouter son nom</span><span data-v=".rac [data-mot]" data-c="b" data-t="rep_accueil" data-tg="Étiquettes de la première visite" data-tl="Bouton « Accueil » (téléphone)">Revoir l’accueil</span><span data-v="#lyrBtn" data-c="d" data-t="rep_fond" data-tg="Étiquettes de la première visite" data-tl="Bouton des fonds de carte">Changer le fond de carte</span><span data-v=".tools [data-gros]" data-c="d" data-t="rep_gros" data-tg="Étiquettes de la première visite" data-tl="Bouton A+">Agrandir le texte</span><span data-v="#pdfBtn" data-c="d" data-t="rep_pdf" data-tg="Étiquettes de la première visite" data-tl="Bouton de téléchargement (ordinateur)">Télécharger la carte</span><span data-v="#vList" data-c="h" data-t="rep_liste" data-tg="Étiquettes de la première visite" data-tl="Onglet « Liste » (ordinateur)">Toutes les communes</span><button type="button" data-t="rep_ok" data-tg="Étiquettes de la première visite" data-tl="Bouton pour fermer">C’est compris</button></div>
+<div id="rep" role="note" aria-label="Pour se repérer" hidden><span data-v=".search" data-c="h" data-t="rep_cherche" data-tg="Étiquettes de la première visite" data-tl="Recherche">Cherchez une commune</span><span data-v="carte" data-c="h" data-t="rep_carte" data-tg="Étiquettes de la première visite" data-tl="Carte">Choisissez une commune pour voir et écouter son nom</span><span data-v=".rac [data-mot]" data-c="b" data-t="rep_accueil" data-tg="Étiquettes de la première visite" data-tl="Bouton « Accueil » (téléphone)">Revoir l’accueil</span><span data-v="#lkb" data-c="d" data-t="rep_nuit" data-tg="Étiquettes de la première visite" data-tl="Bouton clair ou sombre">Clair ou sombre</span><span data-v="#lyrBtn" data-c="d" data-t="rep_fond" data-tg="Étiquettes de la première visite" data-tl="Bouton des fonds de carte">Changer le fond de carte</span><span data-v=".tools [data-gros]" data-c="d" data-t="rep_gros" data-tg="Étiquettes de la première visite" data-tl="Bouton A+">Agrandir le texte</span><span data-v="#pdfBtn" data-c="d" data-t="rep_pdf" data-tg="Étiquettes de la première visite" data-tl="Bouton de téléchargement (ordinateur)">Télécharger la carte</span><span data-v="#vList" data-c="h" data-t="rep_liste" data-tg="Étiquettes de la première visite" data-tl="Onglet « Liste » (ordinateur)">Toutes les communes</span><button type="button" data-t="rep_ok" data-tg="Étiquettes de la première visite" data-tl="Bouton pour fermer">C’est compris</button></div>
 <div class="rac"><button type="button" data-mot aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-t="rac_accueil" data-tg="Bas de page" data-tl="Bouton « Accueil » (téléphone)">Accueil</span></button><button type="button" class="rac-m" data-ouvre="comBox" aria-haspopup="dialog"><span data-t="rac_mairie" data-tg="Bas de page" data-tl="Bouton des mairies">Vous êtes une mairie&nbsp;?</span></button></div>
 <div class="foot">
   <div class="left">
@@ -1728,6 +1977,8 @@ const HD=document.querySelector("header"); const setHH=()=>{document.documentEle
 /* ---------- Textes modifiables ---------- */
 const TXD={
  vig_ecouter:["Escotar · Écouter","Bouton pour écouter"],
+ vig_ori:["Origine du nom","Titre au-dessus de l’origine en bref"],
+ vig_toute:["Toute l’histoire du nom →","Bouton vers la fiche complète, quand l’origine en bref est affichée"],
  vig_fiche:["L’histoire du nom →","Bouton vers la fiche complète"],
  vig_pron:["Prononciation locale","Avant la prononciation"],
  vig_liste:["Lieux-dits et rues en occitan · {n}","Bouton de la liste ({n} = nombre)"],
@@ -1774,9 +2025,17 @@ const TXD={
  part_oc2:["de bana emb lo departament de la Dordonha","Partenariat en occitan, 2e ligne"],
 };
 const TXG={son:"Page Prononciation",env:"Bloc de partage dans la fiche",pan:"E-mail au Département (panneaux)",mai:"Fenêtre « Vous êtes une mairie ? »",part:"Bas de page",vig:"Vignette d'une commune",grp:"Vignette d'une commune",fiche:"Fiche complète",bulle:"Vignette d'une commune"};
+/* carte façon affiche (jour / nuit) ou carte normale : Administration › Réglages (modifications.json › rythme : carte, sombre, dessins) */
+const STY=(MODS&&MODS.rythme)||{}, AFF=STY.carte!=="normale", SOMBRE=AFF&&STY.sombre!==false, DESS=AFF&&STY.dessins!==false; let NU=SOMBRE&&store.get("noms.nuit")==="1", lkSuite=()=>{}, LKR=false, lkNom=()=>{};
+const LKT={j:{vert:["#D3E6BC","#DAEAC7","#CDE2B3","#E0EED0"],blanc:["#FFFFFF","#FFFBF0","#FBF5E4","#FFFEF9"],pourpre:["#EBD0DF","#F0DAE6","#E7C8DA","#F3E1EB"],noir:["#D0D5DD","#D8DCE3","#C9CFD8","#DEE2E8"]},n:{vert:["#4B6B58","#466553","#50715D","#42604F"],blanc:["#D9D2C0","#D3CBB7","#DED8C8","#CEC6B1"],pourpre:["#73506A","#6D4B65","#795570","#684760"],noir:["#4A566E","#455169","#4F5B74","#414D64"]}};
+const LKL={j:{vert:"#fff",blanc:"#DDD0AF",pourpre:"#fff",noir:"#fff"},n:{vert:"#7C9A86",blanc:"#B3A98F",pourpre:"#9B7A92",noir:"#76839B"}}, LKH={vert:"#6B9079",blanc:"#EFE9DB",pourpre:"#9C7391",noir:"#6A7894"}; let LKJ={l:[],t:{}};
+function lkSet(n,garder){NU=SOMBRE&&!!n; if(garder) store.set("noms.nuit",NU?"1":"0"); const c=document.body.classList; document.documentElement.classList.toggle("nuit0",NU); c.toggle("look",AFF); c.toggle("dess",DESS); c.toggle("jour",AFF&&!NU); c.toggle("nuit",NU); c.toggle("sans-nuit",!SOMBRE);
+  document.querySelectorAll("[data-nuit]").forEach(b=>{const t=NU?"Passer en clair":"Passer en sombre"; b.setAttribute("aria-label",t); b.title=t}); const m=document.querySelector("meta[name=theme-color]"); if(m) m.content=NU?"#17213F":"#252A32"; lkSuite()}
+if(AFF) document.getElementById("map").insertAdjacentHTML("afterbegin",'<div id="decor" aria-hidden="true"></div>');
+lkSet(NU);
 /* modifications de l'administration : fichier modifications.json (prioritaire), sinon ce navigateur */
 const FILE_OK=!!MODS;
-document.body.classList.toggle("sans-maq",!!(MODS&&MODS.rythme&&MODS.rythme.maquette===false)); /* Administration › Réglages : mentions « maquette » */
+document.body.classList.toggle("sans-maq",!!(MODS&&MODS.rythme&&MODS.rythme.maquette===false)); if(!document.body.classList.contains("sans-maq")) document.querySelector(".demo").style.display=""; /* Administration › Réglages : mentions « maquette » */
 let TXO={}; if(MODS&&MODS.textes) TXO=MODS.textes; else try{TXO=JSON.parse(store.get("noms.textes")||"{}")}catch(e){}
 const T=(k,n)=>{const v=(TXO[k]!=null&&TXO[k]!=="")?TXO[k]:(TXD[k]?TXD[k][0]:k); return n!=null?v.replace("{n}",n):v};
 // textes des pages ajoutés automatiquement à l'administration
@@ -1803,8 +2062,8 @@ function swapLang(){
   h.textContent=oc?v("soustitre"):v("titre"); st.textContent=oc?v("titre"):v("soustitre");
   h.lang=oc?"oc":"fr"; st.lang=oc?"fr":"oc"; document.title=h.textContent; 
   // les PDF suivent le bouton FR / OC
-  const PDFS={carte:["carte-communes-dordogne-francais.pdf","carte-noms-occitans-dordogne.pdf"],liste:["liste-communes-francais-occitan.pdf","liste-communes-occitan-francais.pdf"]};
-  document.querySelectorAll("[data-pdf]").forEach(a=>{a.href=PDFS[a.dataset.pdf][oc?1:0]});
+  const PDFS={liste:["liste-communes-francais-occitan.pdf","liste-communes-occitan-francais.pdf"]};
+  document.querySelectorAll("[data-pdf]").forEach(a=>{const f=PDFS[a.dataset.pdf]; if(f) a.href=f[oc?1:0]});
   $("[data-t=part1]").textContent=oc?T("part_oc1"):v("part1"); $("[data-t=part2]").textContent=oc?T("part_oc2"):v("part2");
 }
 applyTexts();
@@ -1815,7 +2074,7 @@ const BLOCS=[["logo",".brand .mini","Logo"],["retour",".brand .backsite","Retour
  ["pdf","#pdfBtn","Bouton « Télécharger »",{g:"outils"}],["gros",".tools .gros","Bouton « A+ »",{g:"outils"}],["couches","#lyrBtn","Bouton des fonds de carte",{g:"outils"}],["ecran","#fsBtn","Bouton « Plein écran »",{g:"outils"}],["zoom",".tools .zoom","Boutons de zoom",{g:"outils"}],["outils",".tools","Tous les boutons de la carte",{f:1,z:">*"}],
  ["carre","#pub","Petit carré",{f:1}],["partenaires",".foot .partner","Partenariat et logos",{g:"bas"}],["mairie",".foot .par-m","« Vous êtes une mairie ? »",{g:"bas"}],["bas",".foot .left","Tout le bloc du bas"],["infos",".foot .cr","Sources et mentions légales",{n:1}],
  ["r-accueil",".rac [data-mot]","Bouton « Accueil »",{g:"rac"}],["r-mairie",".rac .rac-m","« Vous êtes une mairie ? »",{g:"rac"}],["rac",".rac","Les deux boutons du bas"],["bandeau","#app","Bouton « Installer l’appli »"],
- ["v-nom","#card .hd h2","Nom de la commune",{c:1}],["v-oc","#card .hd .sub","Deuxième nom",{c:1}],["v-son","#card .bigplay","Bouton « Écouter »",{c:1}],["v-pron","#card .ipa","Prononciation",{c:1}],["v-hist","#card .row [data-more]","Bouton « L’histoire du nom »",{c:1,g:"vrow"}],["v-part","#card .row [data-share]","Bouton « Partager »",{c:1,g:"vrow"}],["v-zoom","#card [data-zoom]","Bouton « Zoomer »",{c:1,g:"vpts"}],["v-ask","#card .pts [data-ask]","« Une question ? »",{c:1,g:"vpts"}],["v-mairie","#card .pts [data-com]","« Vous êtes une mairie ? »",{c:1,g:"vpts"}],
+ ["v-nom","#card .hd h2","Nom de la commune",{c:1}],["v-oc","#card .hd .sub","Deuxième nom",{c:1}],["v-son","#card .bigplay","Bouton « Écouter »",{c:1}],["v-pron","#card .ipa","Prononciation",{c:1}],["v-ori","#card .ori","Origine du nom, en bref",{c:1}],["v-hist","#card .row [data-more]","Bouton « L’histoire du nom »",{c:1,g:"vrow"}],["v-part","#card .row [data-share]","Bouton « Partager »",{c:1,g:"vrow"}],["v-zoom","#card [data-zoom]","Bouton « Zoomer »",{c:1,g:"vpts"}],["v-ask","#card .pts [data-ask]","« Une question ? »",{c:1,g:"vpts"}],["v-mairie","#card .pts [data-com]","« Vous êtes une mairie ? »",{c:1,g:"vpts"}],
  ["f-badge","#full .badge","Étiquette « À relire »",{c:1}],["f-nom","#full .hero h2","Nom de la commune",{c:1}],["f-oc","#full .hero .fr","Deuxième nom",{c:1}],["f-son","#full .hero .play","Bouton « Écouter »",{c:1}],["f-pron","#full .transc","Prononciation",{c:1}],["f-mots","#full .mxa","Phrase « Un mot souligné ? »",{c:1}],["f-hist","#full .el>.disc","L’histoire du nom",{c:1,g:"fiche"}],["f-titres","#full .el>h4","Titre « L’histoire du nom »",{c:1}],["f-plis","#full .fold-h","Titres des parties à déplier",{c:1,n:2}],
  ["f-part","#full .ev","Bloc « Partager »",{c:1,g:"fiche"}],["f-src","#full .src","Source et crédits",{c:1,n:1,g:"fiche"}],["f-livre","#full .bookcard","Le livre",{c:1,g:"fiche"}],["f-don","#full .doncard","Bloc « Soutenez cette initiative »",{c:1,g:"fiche"}],["f-liens","#full .liens","Liens du bas de la fiche",{c:1,g:"fiche"}],
  ["q-logo","#quiBox .m-logo","Logo"],["n-photos","#pouBox .m-ph","Les photos"],["n-chez","#pouBox .m-chez","« Et dans votre commune ? »"],["m-ban","#comBox .m-bl:has(#banVoir)","1. Partager l’histoire du nom",{g:"mdeux"}],["m-pan","#comBox .m-bl:has([data-panneaux])","2. Panneaux d’entrée de bourg",{g:"mdeux"}],["m-etude","#comBox .m-bl:has([data-etude])","3. Étude toponymique"],["m-tel","#comBox .m-tel","Téléphone et e-mail"]];
@@ -1863,6 +2122,7 @@ document.querySelectorAll('img[src^="img/"]').forEach(i=>{const k=i.getAttribute
 
 const gameOpen=()=>{const g=document.getElementById("game"); return !!g&&!g.classList.contains("min")&&!g.hidden};
 /* ---------- Données ---------- */
+const ORI=(MODS&&MODS.origines)||{}; /* origine en bref : seulement les communes validées */
 let EDITS={}; if(MODS&&MODS.communes) EDITS=MODS.communes; else try{EDITS=JSON.parse(store.get("noms.edits")||"{}")}catch(e){}
 const clone=o=>JSON.parse(JSON.stringify(o));
 function applyEdits(it){
@@ -1908,7 +2168,8 @@ const plain=()=>base==="none";
 const PGC={"vert": "#CFE3B4", "blanc": "#FFFFFF", "pourpre": "#E4C6D8", "noir": "#BCC1C9"}, PGH={"vert": "#9CC56F", "blanc": "#ECE7D9", "pourpre": "#C88DB0", "noir": "#8A919C"};
 function styleOf(f){
   const it=byId[f.id]; const s=it===sel; const out=PAYS&&it&&it.p.pg!==PAYS&&!s;
-  if(out) return plain()?{color:"#fff",weight:0.6,fillColor:"#F4F4F5",fillOpacity:1}:{color:"#252A32",weight:0.4,opacity:0.15,fillColor:"#F2F3F4",fillOpacity:0.55};
+  if(out) return plain()?{color:NU?"#46547F":"#fff",weight:0.6,fillColor:NU?"#27335A":"#F4F4F5",fillOpacity:1}:{color:"#252A32",weight:0.4,opacity:0.15,fillColor:"#F2F3F4",fillOpacity:0.55};
+  if(plain()&&AFF){const m=NU?"n":"j"; return {color:s?(NU?"#fff":PRU()):(it?LKL[m][it.p.pg]:"#fff"),weight:s?3:(NU?.7:1),fillColor:s?(NU?"#A85F8C":PRU()):(it?LKT[m][it.p.pg][LKJ.t[it.p.id]||0]:"#ECEDEF"),fillOpacity:1}}
   if(plain()) return {color:s?PRU():(it&&it.p.pg==="blanc"?"#B3AC9A":"#fff"),weight:s?3:(it&&it.p.pg==="blanc"?1:0.8),fillColor:s?PRU():(it?PGC[it.p.pg]||"#ECEDEF":"#ECEDEF"),fillOpacity:1};
   const z=map.getZoom();
   if(base==="photo") return {color:s?"#E8EE6E":"#FFFFFF",weight:s?4:(z<10?1:1.8),opacity:s?1:(z<10?0.75:0.9),fillColor:"#E8EE6E",fillOpacity:s?0.1:0.0};
@@ -1921,21 +2182,29 @@ function approche(ll){if(!document.body.classList.contains("touch")||isAdmin()||
   if(!APPR){APPR=true; toast("Touchez une commune.")} return true}
 const comLayer=L.geoJSON(GJ,{style:styleOf,onEachFeature:(f,l)=>{
   const it=byId[f.id]; if(!it) return; it.layer=l;
-  l.on("mouseover",e=>{tipBox=l; if(it!==sel) l.setStyle(plain()?{fillColor:PGH[it.p.pg]||"#B77E9E"}:{fillOpacity:0.18,weight:1.5,opacity:.9}); showTip(e.originalEvent,nameA(it),tipB(it)+hintOf(it)); if(it.snd.length) resolve(it.snd[0].f).catch(()=>{})});
+  l.on("mouseover",e=>{tipBox=l; if(it!==sel) l.setStyle(plain()?{fillColor:(NU?LKH:PGH)[it.p.pg]||"#B77E9E"}:{fillOpacity:0.18,weight:1.5,opacity:.9}); showTip(e.originalEvent,nameA(it),tipB(it)+hintOf(it)); if(it.snd.length) resolve(it.snd[0].f).catch(()=>{})});
   l.on("mousemove",e=>moveTip(e.originalEvent));
   l.on("mouseout",()=>{comLayer.resetStyle(l); tipBox=null; hideTip()});
   l.on("click",e=>{L.DomEvent.stopPropagation(e); if(PLACE){PLACE(e.latlng); return} unlockAudio(); if(approche(e.latlng)) return; premiere(it); if(!PETIT()&&it===sel) choose(it,"fort",false); else ouvrir(it,false,true)});
 }}).addTo(map);
 // voile autour du département et contour
 // départements voisins (carte simple) et voile (autres fonds)
-const nbLayer=L.geoJSON({type:"FeatureCollection",features:(DEP.nb||[]).map(n=>({type:"Feature",properties:n,geometry:{type:n.t,coordinates:n.c}}))},{style:{color:"#FFFFFF",weight:1.6,fillColor:"#E1E5E9",fillOpacity:1},interactive:false});
+const nbLayer=L.geoJSON({type:"FeatureCollection",features:(DEP.nb||[]).map(n=>({type:"Feature",properties:n,geometry:{type:n.t,coordinates:n.c}}))},AFF?{style:{color:"#CFB988",weight:1,opacity:.5,fillOpacity:0},interactive:false,pane:(map.createPane("lkv").style.zIndex=387,"lkv")}:{style:{color:"#FFFFFF",weight:1.6,fillColor:"#E1E5E9",fillOpacity:1},interactive:false});
 const nbLab=L.layerGroup((DEP.nb||[]).map(n=>{const m=L.marker([n.lab[1],n.lab[0]],{icon:L.divIcon({className:"nblab",html:"<span></span>",iconSize:[0,0]}),interactive:false,keyboard:false}); m._n=n; return m}));
 function nbLang(){nbLab.eachLayer(m=>{const el=m.getElement(); if(el) el.firstChild.textContent=LANG==="oc"?m._n.oc:m._n.fr})}
 const depMask=L.geoJSON({type:"Feature",geometry:{type:DEP.mtype,coordinates:DEP.mask}},{style:{stroke:false,fillColor:"#F2F3F4",fillOpacity:0.62},interactive:false}).addTo(map);
-function bgFor(){if(plain()){depMask.setStyle({fillOpacity:0}); if(!map.hasLayer(nbLayer)){nbLayer.addTo(map); nbLayer.bringToBack()} if(!map.hasLayer(nbLab)) nbLab.addTo(map); nbLang()} else {depMask.setStyle({fillOpacity:0.62}); map.hasLayer(nbLayer)&&map.removeLayer(nbLayer); map.hasLayer(nbLab)&&map.removeLayer(nbLab)}}
+function bgFor(){document.body.classList.toggle("uni",AFF&&plain()); lkNom(); if(plain()){depMask.setStyle({fillOpacity:0}); if(!map.hasLayer(nbLayer)){nbLayer.addTo(map); nbLayer.bringToBack()} if(!map.hasLayer(nbLab)) nbLab.addTo(map); nbLang()} else {depMask.setStyle({fillOpacity:0.62}); map.hasLayer(nbLayer)&&map.removeLayer(nbLayer); map.hasLayer(nbLab)&&map.removeLayer(nbLab)}}
 const depLine=L.geoJSON({type:"Feature",geometry:{type:DEP.dtype,coordinates:DEP.dep}},{style:{color:"#252A32",weight:2.2,fill:false},interactive:false}).addTo(map);
-function depStyle(){depLine.setStyle(base==="photo"?{color:"#FFFFFF",weight:3.2,opacity:1}:{color:"#252A32",weight:2.2,opacity:1})}
+function depStyle(){if(AFF&&plain()){depLine.setStyle({opacity:0}); return} depLine.setStyle(base==="photo"?{color:"#FFFFFF",weight:3.2,opacity:1}:{color:"#252A32",weight:2.2,opacity:1})}
 comLayer.bringToFront();
+if(AFF){const fixe=["lkd","lka"], tient=()=>{const p=L.DomUtil.getPosition(map.getPane("mapPane")),z=map.getSize(); fixe.forEach(n=>{map.getPane(n).style.cssText+=`;left:${-p.x}px;top:${-p.y}px;width:${z.x}px;height:${z.y}px`})};
+  [["lkd",385],["lka",388],["lkfond",390],["lk",406]].forEach(p=>{const e=map.createPane(p[0]); e.style.zIndex=p[1]; e.style.pointerEvents="none"; e.setAttribute("aria-hidden","true")});
+  map.getPane("lkd").insertAdjacentHTML("afterbegin",'<div id="ciel"></div>'); map.getPane("lkd").appendChild(document.getElementById("decor")); map.getPane("lka").insertAdjacentHTML("afterbegin",'<div id="astre"></div>');
+  const as=document.getElementById("astre"); L.DomEvent.disableClickPropagation(as); as.onclick=()=>SOMBRE&&lkSet(!NU,true);
+  map.on("move viewreset resize",tient); map.on("moveend zoomend",()=>lkNom()); setTimeout(tient,0); [300,900,1800,3000,4500].forEach(t=>setTimeout(()=>lkNom(),t)); window.__tient=tient;
+  const G={type:"Feature",geometry:{type:DEP.dtype,coordinates:DEP.dep}}, tr=(pane,weight)=>L.geoJSON(G,{pane,style:{weight,fill:false},interactive:false}).addTo(map), halo=tr("lkfond",4.5), bord=tr("lk",1.5); let peri=null;
+  lkSuite=()=>{if(!LKR) return; comLayer.setStyle(styleOf); nbLayer.setStyle({color:NU?"#33426C":"#CFB988",weight:NU?.8:1,opacity:.5,fillOpacity:0}); halo.setStyle({color:NU?"#0A1024":"#fff",opacity:NU?.6:1}); bord.setStyle({color:NU?"#D5DCEA":"#3B424C"}); peri&&peri.setStyle({color:NU?"#E3E8F2":"#3B424C"}); rvLines.eachLayer(l=>l.setStyle({color:NU?"#7FA9CF":"#5B97C6"})); lkNom()};
+  fetch("img/carte-affiche.json").then(r=>r.json()).then(j=>{LKJ=j; peri=L.polyline(j.l.map(l=>l.map(p=>[p[1],p[0]])),{pane:"lk",weight:1.1,interactive:false,lineJoin:"round"}).addTo(map); lkSuite()}).catch(()=>{})}
 const selMask=L.geoJSON(null,{style:{stroke:false,fillColor:"#F2F3F4",fillOpacity:0.72},interactive:false}).addTo(map);
 function goPlace(o){const wide=LARGE(), z=Math.max(map.getZoom(),15);
   const p=map.project([o.lat,o.lon],z).add([wide?Math.round((card.offsetWidth+20)/2):0, wide?0:Math.round(Math.min(window.innerHeight*0.6,card.classList.contains("ldk")?window.innerHeight*.54:card.offsetHeight)/2)]);
@@ -1946,7 +2215,8 @@ function maskOn(it){selMask.clearLayers(); if(!it) return; const g=it.gf.geometr
   const holes=polys.map(p=>p[0]); selMask.addData({type:"Feature",geometry:{type:"Polygon",coordinates:[[[-6,40],[10,40],[10,52],[-6,52],[-6,40]],...holes]}}); selMask.bringToFront(); it.layer&&it.layer.bringToFront()}
 map.on("click",e=>{if(PLACE){PLACE(e.latlng); return} closeCard()});
 const homeB=comLayer.getBounds();
-const homeFit=()=>{const tel=window.innerWidth<=600&&window.innerHeight>=656?(window.innerHeight>=740?44:16):0; return {paddingTopLeft:[gameOpen()&&window.innerWidth>860?370:20,20+tel],paddingBottomRight:[20,(window.innerHeight<=480?20:window.innerWidth>860?44:window.innerHeight>=600?112:20)-tel]}}; /* tel : un peu plus bas, pour laisser le coin au petit carré */ /* téléphone : le département reste au-dessus des deux boutons du bas */
+const homeFit=()=>{const f=homeFit0(),o=innerWidth>860; return !DESS||innerHeight<=480?f:{paddingTopLeft:[f.paddingTopLeft[0],f.paddingTopLeft[1]-(o?0:Math.min(22,f.paddingTopLeft[1]-8))],paddingBottomRight:[20,f.paddingBottomRight[1]+(o?56:22)]}}; /* la place des dessins du bas */
+const homeFit0=()=>{const tel=window.innerWidth<=600&&window.innerHeight>=656?(window.innerHeight>=740?44:16):0; return {paddingTopLeft:[gameOpen()&&window.innerWidth>860?370:20,20+tel],paddingBottomRight:[20,(window.innerHeight<=480?20:window.innerWidth>860?44:window.innerHeight>=600?112:20)-tel]}}; /* tel : un peu plus bas, pour laisser le coin au petit carré */ /* téléphone : le département reste au-dessus des deux boutons du bas */
 map.fitBounds(homeB,homeFit());
 map.setMaxBounds(homeB.pad(1.5));
 
@@ -1986,6 +2256,40 @@ function inRing(x,y,r){let c=false; for(let i=0,j=r.length-1;i<r.length;j=i++){c
 function inGeom(x,y,g){const ps=g.type==="Polygon"?[g.coordinates]:g.coordinates; return ps.some(p=>inRing(x,y,p[0])&&!p.slice(1).some(h=>inRing(x,y,h)))}
 const GRP=k=>"hilq".includes(k)?"h":k==="r"?"r":"o";
 function comOf(o){for(const it of items){const bb=it.bb||(it.bb=L.geoJSON(it.gf).getBounds()); if(!bb.contains([o.lat,o.lon])) continue; if(inGeom(o.lon,o.lat,it.gf.geometry)) return it} return null}
+/* ---------- noms de la carte façon affiche : aucun ne se chevauche, chaque rivière garde son nom près d’elle ---------- */
+const lkTxt=e=>{const s=e.querySelector("span")||e,g=document.createRange();g.selectNodeContents(s);return g.getBoundingClientRect()};
+const lkVis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>2&&c.visibility!=="hidden"&&+c.opacity>.05};
+const lkUI=()=>[...document.querySelectorAll(".tools button,.foot .left,.foot .cr,.rac,#pub,.attr,.leaflet-control-attribution,#card.on,.carton,.top,header")].filter(lkVis).map(e=>e.getBoundingClientRect());
+const LKD=()=>{if(!DESS)return[];const d=document.getElementById("decor");if(!d||getComputedStyle(d).backgroundImage==="none"){const q=document.getElementById("astre").getBoundingClientRect(),m=q.width*.27;return[{left:q.left+m,right:q.right-m,top:q.top+m,bottom:q.bottom-m}]}const r=d.getBoundingClientRect(),t=innerWidth<861,k=r.width/(t?390:1440);
+ return (t?[[2,104,58,34],[266,312,60,34],[312,384,74,32]]:[[2,158,114,56],[168,304,102,56],[1012,1150,102,52],[1180,1345,148,50]]).map(a=>({left:r.left+a[0]*k,right:r.left+a[1]*k,top:r.bottom-a[2]*k,bottom:r.bottom-a[3]*k})).concat([(()=>{const q=document.getElementById("astre").getBoundingClientRect(),m=q.width*.27;return{left:q.left+m,right:q.right-m,top:q.top+m,bottom:q.bottom-m}})()])};
+const lkHit=(a,b,p)=>a.left<b.right+p&&a.right>b.left-p&&a.top<b.bottom+p&&a.bottom>b.top-p;
+const lkBox=(x,y,w,h)=>({left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2});
+const lkSam=(b,p)=>{const o=[];for(let i=0;i<=8;i++)for(let j=0;j<=2;j++)o.push([b.left-p+(b.right-b.left+2*p)*i/8,b.top-p+(b.bottom-b.top+2*p)*j/2]);return o};
+const lkA=()=>{const a=document.getElementById("astre"),h=document.querySelector("header").getBoundingClientRect().bottom-map.getContainer().getBoundingClientRect().top,t=innerWidth<861,w=map.getSize().x,g=t?74:118;a.style.left=(t?w*.655:w*.735)-g/2+"px";a.style.top=h+(t?40:78)-g/2+"px"};
+window.lkCadre=()=>{const o=map.getContainer().getBoundingClientRect().top,q=homeB,r=c=>Math.round(map.latLngToContainerPoint(c).y+o);return "zoom "+map.getZoom()+" · haut "+r(q.getNorthWest())+" · bas "+r(q.getSouthEast())+" · bandeau "+Math.round(document.querySelector("header").getBoundingClientRect().bottom)+" / "+innerHeight};
+function lkPlace(){if(!AFF)return;window.__tient();if(!document.body.classList.contains("uni")){document.querySelectorAll(".rvlab,.clab").forEach(e=>{const s=e.querySelector("span");if(s)s.style.left=s.style.top="";e.style.visibility=""});return}if(DESS)lkA();
+ const M=map.getContainer().getBoundingClientRect(),px=c=>{const p=map.latLngToContainerPoint([c[1],c[0]]);return[p.x+M.left,p.y+M.top]};
+ const ring=(DEP.dtype==="Polygon"?[DEP.dep]:DEP.dep).map(p=>p[0].map(px)),inD=p=>ring.some(r=>inRing(p[0],p[1],r));
+ const ui=lkUI().concat(LKD()),obs=ui.slice(),view=b=>b.left>M.left+5&&b.right<M.right-5&&b.top>M.top+5&&b.bottom<M.bottom-5;
+ const all=s=>[...document.querySelectorAll(s)];
+ const put=(e,x,y,r)=>{const s=e.querySelector("span");s.style.position="relative";s.style.left=x-(r.left+r.right)/2+"px";s.style.top=y-(r.top+r.bottom)/2+"px"};
+ all(".nblab,.rvlab,.clab").forEach(e=>{const s=e.querySelector("span");s.style.left=s.style.top="";e.style.visibility=""});
+ all(".clab").forEach(e=>{const r=lkTxt(e);if(r.width<3)return;
+  if(e.classList.contains("city")){const cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;let best=null;
+   for(let dx=-40;dx<=40;dx+=4)for(let dy=-16;dy<=16;dy+=4){const b=lkBox(cx+dx,cy+dy,r.width,r.height*.7);if(obs.some(o=>lkHit(b,o,3)))continue;const out=lkSam(b,3).filter(p=>!inD(p)).length,c=Math.hypot(dx,dy)+out*7;if(!best||c<best[0])best=[c,cx+dx,cy+dy]}
+   if(best){put(e,best[1],best[2],r);obs.push(lkBox(best[1],best[2],r.width,r.height*.75))}else e.style.visibility="hidden"}
+  else if(ui.some(o=>lkHit({left:r.left,right:r.right,top:r.top+3,bottom:r.bottom-3},o,0)))e.style.visibility="hidden";else obs.push(r)});
+ const RP=D.rivers.map(v=>{const o=[];v.d.split(/(?=M)/).forEach(g=>{let a=null;(g.match(/-?[\d.]+[ ,]-?[\d.]+/g)||[]).forEach(q=>{const[x,y]=q.split(/[ ,]/).map(Number),c=px([x*.0014166891,45.1-y/1000]);if(a){const n=Math.min(12,Math.ceil(Math.hypot(c[0]-a[0],c[1]-a[1])/7));for(let t=1;t<n;t++)o.push([a[0]+(c[0]-a[0])*t/n,a[1]+(c[1]-a[1])*t/n])}o.push(c);a=c})});return o});
+ const dBox=(b,q)=>Math.hypot(Math.max(b.left-q[0],0,q[0]-b.right),Math.max(b.top-q[1],0,q[1]-b.bottom));
+ RV.forEach((R,i)=>{const e=R.mk.getElement&&R.mk.getElement();if(!e)return;const r=lkTxt(e);if(r.width<3)return;const pts=RP[i];let best=null;const n=pts.length;pts.forEach((p,k)=>{if(n>120&&k%3)return;for(const[dx,dy]of[[0,-12],[0,12],[r.width/2+7,0],[-r.width/2-7,0],[r.width/2+3,-9],[-r.width/2-3,-9],[r.width/2+3,9],[-r.width/2-3,9]]){const b=lkBox(p[0]+dx,p[1]+dy,r.width,r.height*.7);if(!view(b)||obs.some(o=>lkHit(b,o,3)))continue;if(lkSam(b,3).some(q=>!inD(q)))continue;
+   const mien=pts.reduce((m,q)=>Math.min(m,dBox(b,q)),99),lim=Math.max(10,mien+6);if(mien>12||RP.some((o,j)=>j!==i&&o.some(q=>dBox(b,q)<lim)))continue;const on=pts.filter(q=>q[0]>b.left-1&&q[0]<b.right+1&&q[1]>b.top&&q[1]<b.bottom).length,c=Math.abs(k/n-.45)*60+on*9;if(!best||c<best[0])best=[c,p[0]+dx,p[1]+dy]}});
+  if(best){put(e,best[1],best[2],r);obs.push(lkBox(best[1],best[2],r.width,r.height*.75))}else e.style.visibility="hidden"});
+ nbLab.eachLayer(m=>{const e=m.getElement&&m.getElement();if(!e)return;const r=lkTxt(e);if(r.width<3)return;const g=(m._n.t==="Polygon"?[m._n.c]:m._n.c).map(p=>p[0].map(px)),inN=p=>g.some(q=>inRing(p[0],p[1],q)),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;let best=null;
+  for(let x=M.left+r.width/2+7;x<M.right-r.width/2-6;x+=9)for(let y=M.top+16;y<M.bottom-14;y+=9){const d=Math.hypot(x-cx,y-cy);if(best&&d>=best[0])continue;if(!inN([x,y]))continue;const b=lkBox(x,y,r.width,r.height*.8);if(obs.some(o=>lkHit(b,o,7)))continue;const s=lkSam(b,0);if(s.some(p=>!inN(p))||lkSam(b,11).some(inD))continue;best=[d,x,y]}
+  if(best){put(e,best[1],best[2],r);obs.push(lkBox(best[1],best[2],r.width,r.height))}else e.style.visibility="hidden"})}
+let lkT=0;const lkN=()=>{if(!AFF)return;clearTimeout(lkT);lkT=setTimeout(lkPlace,90)};window.lkRiv=()=>{const M=map.getContainer().getBoundingClientRect(),o=[];RV.forEach((R,i)=>{const e=R.mk.getElement&&R.mk.getElement();if(!e||e.style.visibility==="hidden")return;const b=lkTxt(e);if(b.width<3)return;const ds=D.rivers.map(v=>Math.min(...(v.d.match(/-?[\d.]+[ ,]-?[\d.]+/g)||[]).map(q=>{const[x,y]=q.split(/[ ,]/).map(Number),p=map.latLngToContainerPoint([45.1-y/1000,x*.0014166891]);return Math.hypot(Math.max(b.left-p.x-M.left,0,p.x+M.left-b.right),Math.max(b.top-p.y-M.top,0,p.y+M.top-b.bottom))})));if(ds[i]>14||ds.some((d,j)=>j!==i&&d<ds[i]))o.push(R.fr+" loin de sa rivière "+ds[i].toFixed(0))});return o};window.LKD=LKD;window.lkTxt=lkTxt;
+[".foot","#pub","#card"].forEach(q=>{const e=document.querySelector(q);e&&new MutationObserver(lkN).observe(e,{attributes:true,attributeFilter:["class","hidden"]})});
+document.querySelectorAll("[data-nuit]").forEach(b=>b.onclick=()=>lkSet(!NU,true)); LKR=true; lkNom=lkN; lkSuite();
 function assignAll(){items.forEach(it=>{it.mt={h:[],r:[],o:[]}; it.mtDel=[]}); MT.forEach(o=>{o.com=comOf(o); if(!o.com) return; if(o.del) o.com.mtDel.push(o); else o.com.mt[GRP(o.k)].push(o)})}
 assignAll();
 const SHOW={h:true,r:true,o:true};
@@ -1997,8 +2301,8 @@ function hilite(o,on){
   const t=HI; if(t&&t.mk){const el=t.mk.getElement(); if(el) el.classList.add("hi")}
 }
 function relabel(){
-  items.forEach(it=>{const t=LANG==="oc"&&!it.f?"":nameA(it); it.mk.setIcon(lblIcon(t,it===sel?"sel":""))});
-  CITIES.forEach(c=>{const it=byId[c.id]; c.mk.setIcon(lblIcon(LANG==="oc"?(it&&it.f?it.f.oc:c.oc):c.fr,"city"+(c.big?" big":"")))});
+  items.forEach(it=>{const t=LANG==="oc"&&!it.f?"":nameA(it); it.mk.setIcon(lblIcon(t,(it===sel?"sel ":"")+"g-"+it.p.pg))});
+  CITIES.forEach(c=>{const it=byId[c.id]; c.mk.setIcon(lblIcon(LANG==="oc"?(it&&it.f?it.f.oc:c.oc):c.fr,"city"+(c.big?" big":"")+" g-"+(it?it.p.pg:"")))});
   MT.forEach(o=>o.mk.setIcon(mtIcon(o)));
 }
 const WRITTEN=()=>base==="plan"||base==="oc";
@@ -2022,7 +2326,7 @@ function refresh(){
   const W=map.getSize().x, petit=W<700&&z<9, mini=petit&&z<8.1; map.getContainer().classList.toggle("vpetit",petit); map.getContainer().classList.toggle("vmini",mini);
   CITIES.forEach(c=>{const t=LANG==="oc"?((byId[c.id]&&byId[c.id].f)?byId[c.id].f.oc:c.oc):c.fr, fs=(c.big?19:16)+(mini?-4:petit?-2.5:document.body.classList.contains("big")?3:0), x=map.latLngToContainerPoint(c.mk.getLatLng()).x, m=t.length*fs*0.31+6;
     const dx=petit&&x>0&&x<W?Math.min(0,W-m-x)+Math.max(0,m-x):0;
-    show(c.mk,!(sel&&listOpen)&&z<12.5&&(!sel||sel.p.id!==c.id)&&fits(c.mk.getLatLng(),t,fs,petit?-11:14,dx,petit?2:10),cityLayer);
+    show(c.mk,!(sel&&listOpen)&&z<12.5&&(!sel||sel.p.id!==c.id)&&fits(c.mk.getLatLng(),t,fs,petit?-11:AFF&&plain()?-6:14,dx,petit?2:AFF&&plain()?4:10),cityLayer);
     const e=c.mk.getElement(), sp=e&&e.querySelector("span"); if(sp) sp.style.marginLeft=dx?dx+"px":""});
   {const onRv=LAY.rv&&!(sel&&listOpen); if(onRv&&plain()){if(!map.hasLayer(rvLines)) rvLines.addTo(map)} else if(map.hasLayer(rvLines)) map.removeLayer(rvLines);
    RV.forEach(r=>{const t=(LANG==="oc"?r.oc:r.fr)||r.fr; if(r._t!==t){r.mk.setIcon(rvIcon(t)); r._t=t}
@@ -2204,7 +2508,11 @@ const etuN=()=>Math.floor((new Set([...ETUDES].map(i=>byId[i]).filter(Boolean).m
 document.addEventListener("click",e=>{if(e.target.closest("[data-chez]")) ouvreBox("comBox",null)});
 let boxFrom=null, boxCom=null;
 /* téléphone : une barre « ← Retour » en haut de chaque fenêtre ; elle ramène à la fenêtre d'avant s'il y en a une */
-const RETB={}, RETBY={}, LBOX=["quiBox","pouBox","comBox","lisBox","insBox","parBox","etuBox","panBox","phoBox","reuBox"];
+const telMaj=()=>{const s=document.querySelector("[name=tls]:checked").value, f=document.querySelector("[name=tlf]:checked").value;
+  const a=$("#telGo"); a.href="telecharger/noms-occitans-dordogne-"+s+"-"+f+".pdf"};
+document.querySelectorAll("#telBox input").forEach(i=>i.addEventListener("change",telMaj)); telMaj();
+$("#pdfBtn").addEventListener("click",()=>{document.querySelector("[name=tls][value="+(document.body.classList.contains("nuit")?"sombre":"claire")+"]").checked=true; telMaj()});
+const RETB={}, RETBY={}, LBOX=["telBox","quiBox","pouBox","comBox","lisBox","insBox","parBox","etuBox","panBox","phoBox","reuBox"];
 document.querySelectorAll(".help").forEach(b=>{const x=b.querySelector(".hbox>.askx"); if(!x||b.id==="help"||b.id==="soutienBox") return; const r=document.createElement("div"); r.className="ret"; r.innerHTML='<button type="button"><span aria-hidden="true">←</span> Retour</button>'; r.firstChild.onclick=()=>{const p=RETB[b.id]; if(p){ouvreBox(p); const y=RETBY[p]||0; $("#"+p).scrollTop=y} else x.click()}; b.prepend(r)});
 function fermeBox(rendre=true){let o=false; ["quiBox","pouBox","comBox","lisBox","insBox","parBox","etuBox","panBox","phoBox","reuBox"].forEach(i=>{const b=$("#"+i); if(!b.hidden){b.hidden=true; o=true}}); if(o&&rendre&&boxFrom&&boxFrom.isConnected&&boxFrom.offsetParent) boxFrom.focus(); return o}
 function ouvreBox(id,it){const av=LBOX.find(i=>!$("#"+i).hidden); if(!av) RETB[id]=null; else if(av!==id&&RETB[av]!==id){RETB[id]=av; RETBY[av]=$("#"+av).scrollTop} if(!fermeBox(false)) boxFrom=document.activeElement; if(!help.hidden) closeHelp(true); if(it!==undefined||id==="pouBox"||id==="quiBox") boxCom=it||null;
@@ -2300,8 +2608,8 @@ function showCard(it){
    <div class="sub"${lgT(LANG!=="oc"&&f)}>${f?esc(LANG==="oc"?it.p.fr:f.oc):""}</div>${rattach(it.p)}
    ${soundBtns(it)}
    ${f&&ipa(f)?`<p class="ipa small">${eT("vig_pron")} <b>${esc(ipa(f))}</b><button class="howread" data-howread>Comment lire ?</button></p>`:""}
-   </div><div class="row">
-   ${f?`<button class="ghost" data-more>${(elsT(f).some(e=>e.disc||e.ref)?eT("vig_fiche"):"Voir la fiche →")}</button>`:""}
+   </div>${f&&ORI[it.p.id]?`<div class="ori"><b>${eT("vig_ori")}</b><p>${esc(ORI[it.p.id]).replace(/« /g,"«\u00a0").replace(/ (?=[»:;!?])/g,"\u00a0")}</p></div>`:""}<div class="row">
+   ${f?`<button class="ghost" data-more>${(elsT(f).some(e=>e.disc||e.ref)?eT(ORI[it.p.id]?"vig_toute":"vig_fiche"):"Voir la fiche →")}</button>`:""}
    <button class="ghost" data-share title="Partager cette commune">${SHARE_ICO} Partager</button>
    <button class="ghost edit" data-edit>✎ Modifier</button></div>
    ${etudeHTML(it)}
@@ -2452,7 +2760,7 @@ function choose(it,zoom=true,autoplay=false){if(QK&&QK!==it){QK=null; $("#q").va
   if(fullOpen()){if(it.f) openFull(it,true); else closeFull()} else if(!it.f) document.body.classList.remove("fiche-pg");
   try{history.replaceState(history.state,"","#"+it.p.id)}catch(e){}
 }
-function relabelOne(it){it.mk.setIcon(lblIcon(LANG==="oc"&&!it.f?(it===sel?it.p.fr:""):nameA(it),it===sel?"sel":""))}
+function relabelOne(it){it.mk.setIcon(lblIcon(LANG==="oc"&&!it.f?(it===sel?it.p.fr:""):nameA(it),(it===sel?"sel ":"")+"g-"+it.p.pg))}
 function closeCard(){if(typeof fullOpen==="function"&&fullOpen()) closeFull(); if(!card.classList.contains("on")&&!sel) return; card.classList.remove("on"); document.body.classList.remove("card-open"); stopAudio(); if(QK){QK=null; if(document.activeElement!==$("#q")) $("#q").value=""}
   if(sel){const s=sel; sel=null; HI=PIN=null; listOpen=false; window.__baseBefore=null; if(base!=="none") setBase("none"); if(s.layer) comLayer.resetStyle(s.layer); relabelOne(s); maskOn(null); refresh()}
   if(PAYS) showPays(); else map.flyToBounds(homeB,{...homeFit(),duration:0.7}); 
