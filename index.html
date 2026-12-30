@@ -708,7 +708,7 @@ body:has(.results.on) header{z-index:60}
 #tip.acote.dessous{transform:translate(-50%,0)!important}
 /* noms des cours d'eau */
 .rvlab{background:none;border:0}
-.rvlab span{display:block;transform:translate(-50%,-50%);white-space:nowrap;font-style:italic;font-weight:600;font-size:9px;letter-spacing:.02em;color:#2F6E9E;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 2px #fff;pointer-events:none}
+.rvlab span{display:block;width:max-content;transform:translate(-50%,-50%);white-space:nowrap;font-style:italic;font-weight:600;font-size:9px;letter-spacing:.02em;color:#2F6E9E;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 2px #fff;pointer-events:none}
 body.full-open .demo{display:none!important}
 /* fenêtre « Vous aimez la carte ? » (après 10 communes) */
 .soutbox{position:relative;text-align:left}
@@ -2389,7 +2389,8 @@ const EAM=(MODS&&MODS.eaux)||{}; /* cours d’eau changés dans l’administrati
 const RV=(D.rivers||[]).map(r=>{const parts=[]; r.d.split(/(?=M)/).forEach(seg=>{const pts=[]; seg.replace(/[ML]\s*(-?[\d.]+)[ ,](-?[\d.]+)/g,(m,x,y)=>{pts.push([45.1-(+y)/1000,(+x)*0.0014166891])}); if(pts.length>1) parts.push(pts)});
   const li=parts.map(pts=>L.polyline(pts,{pane:"rivieres",color:"#4F93CF",weight:Math.max(1.2,(r.w||1)*1.25),opacity:.9,lineCap:"round",lineJoin:"round",interactive:false}).addTo(rvLines)); li.forEach(l=>l._w0=l.options.weight);
   const main=parts.slice().sort((a,b)=>b.length-a.length)[0]||[[0,0]]; const at=main[Math.floor(main.length*0.45)];
-  return {li, n:(r.n||"").replace(/'/g,"’"), fr:(r.n||"").replace(/^(La |Le |L’|L')/,""), oc:r.oc||"", mk:L.marker(at,{icon:rvIcon(""),interactive:false,keyboard:false}), _t:null}});
+  return {li, n:(r.n||"").replace(/'/g,"’"), fr:(r.n||"").replace(/^(La |Le |L’|L')/,""), oc:r.oc||"", mk:L.marker(at,{icon:rvIcon(""),interactive:false,keyboard:false}), w:r.w||1, bis:(r.w||1)>=2?[0,1].map(()=>L.marker(at,{icon:rvIcon(""),interactive:false,keyboard:false})):[], _t:null}});
+const rvMks=R=>[R.mk,...R.bis], rvDe=n=>n&&RV.find(R=>rvMks(R).some(m=>m.getElement&&m.getElement()===n));
 const CITIES=(D.cities_ll||[]).map(c=>({...c,mk:L.marker([c.ll[1],c.ll[0]],{icon:lblIcon(""),interactive:false,keyboard:false,zIndexOffset:1000})}));
 const KIND={h:"hameau",i:"lieu-dit",l:"lieu-dit",q:"quartier",p:"sommet",r:"rue ou chemin",e:"cours d'eau, source",b:"bois",m:"patrimoine, lieu"};
 let LD={}; if(MODS&&MODS.lieux) LD=MODS.lieux; else try{LD=JSON.parse(store.get("noms.lieux")||"{}")}catch(e){} LD.ed=LD.ed||{}; LD.add=LD.add||[];
@@ -2432,8 +2433,8 @@ window.lkCadre=()=>{const o=map.getContainer().getBoundingClientRect().top,q=hom
 /* intérieur d'une forme, lu sur un petit dessin (deux fois plus petit que l'écran) : cent fois plus rapide que le calcul point par point */
 const lkMasq=(ring,M,n)=>{const W=Math.max(1,Math.ceil(M.width/2)),H=Math.max(1,Math.ceil(M.height/2)),c=lkMasq["c"+n]||(lkMasq["c"+n]=document.createElement("canvas"));c.width=W;c.height=H;const g=c.getContext("2d",{willReadFrequently:true});g.beginPath();ring.forEach(q=>{q.forEach((p,i)=>{const x=(p[0]-M.left)/2,y=(p[1]-M.top)/2;i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath()});g.fill("evenodd");const d=g.getImageData(0,0,W,H).data;
  return p=>{const x=(p[0]-M.left)/2|0,y=(p[1]-M.top)/2|0;return x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>127}};
-let lkRP=null,lkMv=false;
-function lkPlace(){if(!AFF||lkMv)return;window.__tient();if(!document.body.classList.contains("uni")){document.querySelectorAll(".pglab.on").forEach(e=>e.classList.remove("on"));document.querySelectorAll(".rvlab,.clab").forEach(e=>{const s=e.querySelector("span");if(s)s.style.left=s.style.top="";e.style.visibility=""});return}if(DESS)lkA();
+let lkMv=false;
+function lkPlace(){if(!AFF||lkMv)return;window.__tient();if(!document.body.classList.contains("uni")){document.querySelectorAll(".pglab.on").forEach(e=>e.classList.remove("on"));document.querySelectorAll(".rvlab,.clab").forEach(e=>{const s=e.querySelector("span");if(s)s.style.left=s.style.top=s.style.transform=s.style.fontSize="";e.style.visibility=""});return}if(DESS)lkA();
  const M=map.getContainer().getBoundingClientRect(),px=c=>{const p=map.latLngToContainerPoint([c[1],c[0]]);return[p.x+M.left,p.y+M.top]};
  const ring=(DEP.dtype==="Polygon"?[DEP.dep]:DEP.dep).map(p=>p[0].map(px)),inD=lkMasq(ring,M,0);
  const ui=lkUI().concat(LKD()),obs=ui.slice(),view=b=>b.left>M.left+5&&b.right<M.right-5&&b.top>M.top+5&&b.bottom<M.bottom-5;
@@ -2441,19 +2442,29 @@ function lkPlace(){if(!AFF||lkMv)return;window.__tient();if(!document.body.class
  const put=(e,x,y,r)=>{const s=e.querySelector("span");s.style.position="relative";s.style.left=x-(r.left+r.right)/2+"px";s.style.top=y-(r.top+r.bottom)/2+"px"};
  const fixe=(m,p)=>{if(!m._w)return false;const e=m.getElement(),s=e.querySelector("span");s.style.left=s.style.top="";const q=lkTxt(e),b={left:q.left,right:q.right,top:q.top,bottom:q.bottom};if(!view(b)||lkUI().some(o=>lkHit(b,o,2)))return false;if(p)obs.push(b);return true};
  const toutVu=!TELQ.matches&&ring.every(q=>q.every(p=>p[0]>M.left-4&&p[0]<M.right+4&&p[1]>M.top-30&&p[1]<M.bottom+30));if(toutVu)pgLab.eachLayer(m=>m.getElement()&&fixe(m,1));nbLab.eachLayer(m=>m.getElement()&&fixe(m,1));
- all(".nblab,.rvlab,.clab").forEach(e=>{const s=e.querySelector("span");s.style.left=s.style.top="";e.style.visibility=""});
+ all(".nblab,.rvlab,.clab").forEach(e=>{const s=e.querySelector("span");s.style.left=s.style.top="";if(e.classList.contains("rvlab"))s.style.transform="";e.style.visibility=""});
  all(".clab").forEach(e=>{const r=lkTxt(e);if(r.width<3)return;
   if(e.classList.contains("city")){const cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;let best=null;
    for(let dx=-40;dx<=40;dx+=4)for(let dy=-16;dy<=16;dy+=4){const b=lkBox(cx+dx,cy+dy,r.width,r.height*.7);if(obs.some(o=>lkHit(b,o,3)))continue;const out=lkSam(b,3).filter(p=>!inD(p)).length,c=Math.hypot(dx,dy)+out*7;if(!best||c<best[0])best=[c,cx+dx,cy+dy]}
    if(best){put(e,best[1],best[2],r);obs.push(lkBox(best[1],best[2],r.width,r.height*.75))}else e.style.visibility="hidden"}
   else if(ui.some(o=>lkHit({left:r.left,right:r.right,top:r.top+3,bottom:r.bottom-3},o,0)))e.style.visibility="hidden";else obs.push(r)});
- if(!lkRP)lkRP=D.rivers.map(v=>v.d.split(/(?=M)/).map(g=>(g.match(/-?[\d.]+[ ,]-?[\d.]+/g)||[]).map(q=>{const[x,y]=q.split(/[ ,]/).map(Number);return[x*.0014166891,45.1-y/1000]})));
- const vu=q=>q[0]>M.left-90&&q[0]<M.right+90&&q[1]>M.top-60&&q[1]<M.bottom+60;
- const RP=lkRP.map(v=>{const o=[];v.forEach(g=>{let a=null;g.forEach(q=>{const c=px(q);if(a){const n=Math.min(12,Math.ceil(Math.hypot(c[0]-a[0],c[1]-a[1])/7));for(let t=1;t<n;t++)o.push([a[0]+(c[0]-a[0])*t/n,a[1]+(c[1]-a[1])*t/n])}o.push(c);a=c})});return o.filter(vu)});
- const dBox=(b,q)=>Math.hypot(Math.max(b.left-q[0],0,q[0]-b.right),Math.max(b.top-q[1],0,q[1]-b.bottom));
- RV.forEach((R,i)=>{const e=R.mk.getElement&&R.mk.getElement();if(!e)return;const r=lkTxt(e);if(r.width<3)return;const pts=RP[i];let best=null;const n=pts.length;pts.forEach((p,k)=>{if(n>120&&k%3)return;for(const[dx,dy]of[[0,-12],[0,12],[r.width/2+7,0],[-r.width/2-7,0],[r.width/2+3,-9],[-r.width/2-3,-9],[r.width/2+3,9],[-r.width/2-3,9]]){const b=lkBox(p[0]+dx,p[1]+dy,r.width,r.height*.7);if(!view(b)||obs.some(o=>lkHit(b,o,3)))continue;if(lkSam(b,3).some(q=>!inD(q)))continue;
-   const mien=pts.reduce((m,q)=>Math.min(m,dBox(b,q)),99),lim=Math.max(10,mien+6);if(mien>12||RP.some((o,j)=>j!==i&&o.some(q=>dBox(b,q)<lim)))continue;const on=pts.filter(q=>q[0]>b.left-1&&q[0]<b.right+1&&q[1]>b.top&&q[1]<b.bottom).length,c=Math.abs(k/n-.45)*60+on*9;if(!best||c<best[0])best=[c,p[0]+dx,p[1]+dy]}});
-  if(best){put(e,best[1],best[2],r);obs.push(lkBox(best[1],best[2],r.width,r.height*.75))}else e.style.visibility="hidden"});
+ /* cours d’eau, usages des cartes : nom en italique le long de l’eau, lisible de gauche à droite, plus gros pour les grandes rivières, répété si le cours est long */
+ {const big=document.body.classList.contains("big")?1.5:0, tel=TELQ.matches, cas=new Map(), ck=(x,y)=>(x>>3)*8192+(y>>3);
+ const dans=q=>q[0]>M.left-60&&q[0]<M.right+60&&q[1]>M.top-60&&q[1]<M.bottom+60;
+ /* chaque cours d’eau en points tous les 4 pixels, seulement ce qui se voit */
+ const CO=RV.map((R,i)=>{const T=[];R.li.forEach(l=>{let c=[],a=null,re=0;l.getLatLngs().forEach(g=>{const b=px([g.lng,g.lat]);if(a){const D0=Math.hypot(b[0]-a[0],b[1]-a[1]);if(D0<1.5)return;if(dans(a)||dans(b))for(let t=4-re;t<=D0;t+=4){const q=[a[0]+(b[0]-a[0])*t/D0,a[1]+(b[1]-a[1])*t/D0];if(dans(q)){c.push(q);cas.set(ck(q[0],q[1]),i)}else if(c.length){T.push(c);c=[]}}re=(re+D0)%4}a=b});if(c.length)T.push(c)});return T});
+ const autre=(x,y,i,d)=>{for(let u=-d;u<=d;u+=4)for(let v=-d;v<=d;v+=4){const o=cas.get(ck(x+u,y+v));if(o!==undefined&&o!==i)return true}return false};
+ const pres=(c,k,m,x,y)=>{let d=99;for(let t=k;t<=m;t++)d=Math.min(d,Math.hypot(c[t][0]-x,c[t][1]-y));return d};
+ RV.map((R,i)=>i).sort((a,b)=>RV[b].w-RV[a].w).forEach(i=>{const R=RV[i], mis=[];rvMks(R).forEach((mk,no)=>{const e=mk.getElement&&mk.getElement();if(!e)return;const s=e.querySelector("span");if(no&&!mis.length){e.style.visibility="hidden";return}
+  s.style.transform="";const h=(R.w>=3?14:R.w>=2?12.5:map.getZoom()<9?10:11)-(tel?1:0)+big;s.style.fontSize=h+"px";const r=lkTxt(e);if(r.width<3)return;const L=r.width+2;let best=null;
+  for(const souple of no?[0,1]:[0,1,2,3]){for(const c of CO[i]){const n=c.length;for(let k=0;k<n;k+=2){const a=c[k];let m=k+Math.floor(L/4);while(m<n&&Math.hypot(c[m][0]-a[0],c[m][1]-a[1])<L)m++;if(m>=n)break;if((m-k)*4>L*[1.25,1.6,2.2,3][souple])continue;
+   const b=c[m];let A=Math.atan2(b[1]-a[1],b[0]-a[0]);if(A>Math.PI/2)A-=Math.PI;else if(A<=-Math.PI/2)A+=Math.PI;const deg=Math.abs(A*180/Math.PI);if(deg>[60,75,88,91][souple])continue;
+   const ux=Math.cos(A),uy=Math.sin(A);let hi=0,lo=0;for(let t=k;t<=m;t++){const d=-(c[t][0]-a[0])*uy+(c[t][1]-a[1])*ux;if(d<hi)hi=d;if(d>lo)lo=d}
+   const X=(a[0]+b[0])/2,Y=(a[1]+b[1])/2;for(const g of[-1,1]){const f=g<0?-hi:lo;if(f>[7,12,20,26][souple])continue;const off=g*(f+h*.5+R.w+1),x=X-uy*off,y=Y+ux*off,cout=f*2.5+deg*.25+(g>0?5:0)+Math.abs(k/n-.45)*14;if(best&&cout>=best[0])continue;
+    if(no&&mis.some(q=>Math.hypot(q[0]-x,q[1]-y)<(tel?300:380)))continue;
+    const N=Math.ceil(L/h),B=[];let ok=true;for(let t=0;t<=N&&ok;t++){const p=(t/N-.5)*(L-h*.6),q=lkBox(x+ux*p,y+uy*p,h*.8,h*.8);B.push(q);if(!view(q)||obs.some(o=>lkHit(q,o,2))||!inD([x+ux*p-uy*h*.5,y+uy*p+ux*h*.5])||!inD([x+ux*p+uy*h*.5,y+uy*p-ux*h*.5])||autre(x+ux*p,y+uy*p,i,Math.min(40,Math.max(8,pres(c,k,m,x+ux*p,y+uy*p)+6))))ok=false}
+    if(ok)best=[cout,x,y,A,B]}}}if(best)break}
+  if(best){put(e,best[1],best[2],r);s.style.transform="translate(-50%,-50%) rotate("+(best[3]*180/Math.PI).toFixed(1)+"deg)";best[4].forEach(q=>obs.push(q));mis.push([best[1],best[2]]);e.style.visibility=""}else e.style.visibility="hidden"})})}
  {const tout=!TELQ.matches&&ring.every(q=>q.every(p=>p[0]>M.left-4&&p[0]<M.right+4&&p[1]>M.top-30&&p[1]<M.bottom+30));
  pgLab.eachLayer(m=>{const e=m.getElement&&m.getElement();if(!e)return;const s=e.querySelector("span");s.style.left=s.style.top="";e.classList.toggle("on",tout);if(!tout||fixe(m))return;const r=lkTxt(e),g=0,w=r.width+g,cx=(r.left+r.right)/2+m._n[5]*w/2,cy=(r.top+r.bottom)/2;let best=null;
   for(let dx=-90;dx<=90;dx+=5)for(let dy=-70;dy<=70;dy+=5){const d=Math.hypot(dx,dy);if(best&&d>=best[0])continue;const b=lkBox(cx+dx,cy+dy,w,r.height);if(!view(b)||obs.some(o=>lkHit(b,o,8))||lkSam(b,9).some(inD))continue;best=[d,cx+dx,cy+dy]}
@@ -2461,7 +2472,7 @@ function lkPlace(){if(!AFF||lkMv)return;window.__tient();if(!document.body.class
  nbLab.eachLayer(m=>{const e=m.getElement&&m.getElement();if(!e)return;if(fixe(m))return;const r=lkTxt(e);if(r.width<3)return;const g=(m._n.t==="Polygon"?[m._n.c]:m._n.c).map(p=>p[0].map(px)),inN=lkMasq(g,M,1),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;let best=null;
   for(let x=M.left+r.width/2+7;x<M.right-r.width/2-6;x+=9)for(let y=M.top+16;y<M.bottom-14;y+=9){const d=Math.hypot(x-cx,y-cy);if(best&&d>=best[0])continue;if(!inN([x,y]))continue;const b=lkBox(x,y,r.width,r.height*.8);if(obs.some(o=>lkHit(b,o,7)))continue;const s=lkSam(b,0);if(s.some(p=>!inN(p))||lkSam(b,11).some(inD))continue;best=[d,x,y]}
   if(best){put(e,best[1],best[2],r);obs.push(lkBox(best[1],best[2],r.width,r.height))}else if(!(m._w&&view(r)))e.style.visibility="hidden"})}
-let lkT=0;const lkN=()=>{if(!AFF)return;clearTimeout(lkT);lkT=setTimeout(()=>{if(DESS&&document.body.classList.contains("uni"))lkA();lkPlace()},90)};map.on("movestart",()=>{lkMv=true});map.on("moveend",()=>{lkMv=false});window.lkRiv=()=>{const M=map.getContainer().getBoundingClientRect(),o=[];RV.forEach((R,i)=>{const e=R.mk.getElement&&R.mk.getElement();if(!e||e.style.visibility==="hidden")return;const b=lkTxt(e);if(b.width<3)return;const ds=D.rivers.map(v=>Math.min(...(v.d.match(/-?[\d.]+[ ,]-?[\d.]+/g)||[]).map(q=>{const[x,y]=q.split(/[ ,]/).map(Number),p=map.latLngToContainerPoint([45.1-y/1000,x*.0014166891]);return Math.hypot(Math.max(b.left-p.x-M.left,0,p.x+M.left-b.right),Math.max(b.top-p.y-M.top,0,p.y+M.top-b.bottom))})));if(ds[i]>14||ds.some((d,j)=>j!==i&&d<ds[i]))o.push(R.fr+" loin de sa rivière "+ds[i].toFixed(0))});return o};window.LKD=LKD;window.lkTxt=lkTxt;
+let lkT=0;const lkN=()=>{if(!AFF)return;clearTimeout(lkT);lkT=setTimeout(()=>{if(DESS&&document.body.classList.contains("uni"))lkA();lkPlace()},90)};map.on("movestart",()=>{lkMv=true});map.on("moveend",()=>{lkMv=false});window.LKD=LKD;window.lkTxt=lkTxt;
 [".foot","#pub","#card","#full"].forEach(q=>{const e=document.querySelector(q);e&&new MutationObserver(lkN).observe(e,{attributes:true,attributeFilter:["class","hidden"]})});
 document.querySelectorAll("[data-nuit]").forEach(b=>b.onclick=()=>lkSet(!NU,true)); LKR=true; lkNom=lkN; lkSuite();
 function assignAll(){items.forEach(it=>{it.mt={h:[],r:[],o:[]}; it.mtDel=[]}); MT.forEach(o=>{o.com=comOf(o); if(!o.com) return; if(o.del) o.com.mtDel.push(o); else o.com.mt[GRP(o.k)].push(o)})}
@@ -2503,8 +2514,9 @@ function refresh(){
     show(c.mk,!(sel&&listOpen)&&z<12.5&&(!sel||sel.p.id!==c.id)&&fits(c.mk.getLatLng(),t,fs,petit?-11:AFF&&plain()?-6:14,dx,petit?2:AFF&&plain()?4:10),cityLayer);
     const e=c.mk.getElement(), sp=e&&e.querySelector("span"); if(sp) sp.style.marginLeft=dx?dx+"px":""});
   {const onRv=LAY.rv&&!(sel&&listOpen); if(onRv&&plain()){if(!map.hasLayer(rvLines)) rvLines.addTo(map)} else if(map.hasLayer(rvLines)) map.removeLayer(rvLines);
-   RV.forEach(r=>{const m=EAM[r.fr]||{}, t=(LANG==="oc"?m.oc||r.oc:m.n?m.n.replace(/^(L[ae] |L[’'])/,""):r.fr)||r.fr; if(r._t!==t){r.mk.setIcon(rvIcon(t)); r._t=t}
-     show(r.mk,onRv&&z>=8&&b.contains(r.mk.getLatLng())&&fits(r.mk.getLatLng(),t,12.5,6),rvLabLayer)})}
+   RV.forEach(r=>{const m=EAM[r.fr]||{}, t=(LANG==="oc"?m.oc||r.oc:m.n?m.n.replace(/^(L[ae] |L[’'])/,""):r.fr)||r.fr; if(r._t!==t){rvMks(r).forEach(k=>k.setIcon(rvIcon(t))); r._t=t}
+     const uni=AFF&&document.body.classList.contains("uni"); /* carte dessinée : lkPlace pose les noms le long de l’eau */
+     show(r.mk,onRv&&z>=8&&(uni||b.contains(r.mk.getLatLng())&&fits(r.mk.getLatLng(),t,12.5,6)),rvLabLayer); r.bis.forEach(k=>show(k,uni&&onRv&&z>=8,rvLabLayer))})}
   items.forEach(it=>{if(it===sel) return; const t=LANG==="oc"&&!it.f?"":nameA(it);
     show(it.mk,!(sel&&listOpen)&&!!t&&LAY.labs&&z>=10.25&&b.contains(it.mk.getLatLng())&&!(z<12.5&&CITIES.some(c=>c.id===it.p.id))&&fits(it.mk.getLatLng(),t,13,8),labLayer)});
   const ord=["r","h","m","e","b"];
@@ -2900,13 +2912,13 @@ if(EAUMODE==="rien") document.body.classList.add("sans-eau"); else {map.createPa
  /* souris sur le trait ou sur le nom : toute la rivière s'éclaire, avec ses deux noms dans la bulle */
  const survol=(R,e)=>{tipBox=null; if(EAUS===R) return hideTip(); showTip(e,LANG==="oc"?R.oc:eauNu(R.n),LANG==="oc"?eauNu(R.n):R.oc,1); if(EAUS!==R) eauTrait(R,R.li[0]._w0*1.2+1)};
  const quitte=R=>{hideTip(); if(EAUS!==R) eauSans(R)};
- const deNom=e=>{const n=e.target.closest&&e.target.closest(".rvlab"); return n&&RV.find(r=>r.mk.getElement&&r.mk.getElement()===n)}, mp=map.getPane("markerPane");
+ const deNom=e=>{return rvDe(e.target.closest&&e.target.closest(".rvlab"))}, mp=map.getPane("markerPane");
  mp.addEventListener("mouseover",e=>{const R=!matchMedia("(pointer:coarse)").matches&&deNom(e); if(R) survol(R,e)}); mp.addEventListener("mouseout",e=>{const R=deNom(e); if(R) quitte(R)});
  RV.forEach(R=>R.li.forEach(l=>{const t=L.polyline(l.getLatLngs(),{pane:"rvtouche",color:"#000",opacity:0,weight:doigt?20:14,className:"rvt"}).addTo(g);
   t.on("mouseover",e=>survol(R,e.originalEvent)); t.on("mouseout",()=>quitte(R));
   t.on("click",e=>{L.DomEvent.stopPropagation(e); if(PLACE){PLACE(e.latlng); return} if(approche(e.latlng)) return; ouvreEau(R)})}));
  const suit=()=>map.hasLayer(rvLines)?g.addTo(map):g.remove(); rvLines.on("add remove",()=>setTimeout(suit,0)); suit();
- map.getPane("markerPane").addEventListener("click",e=>{const n=e.target.closest(".rvlab"); if(!n) return; const R=RV.find(r=>r.mk.getElement&&r.mk.getElement()===n); if(R&&!PLACE){e.stopPropagation(); ouvreEau(R)}})}
+ map.getPane("markerPane").addEventListener("click",e=>{const n=e.target.closest(".rvlab"); if(!n) return; const R=rvDe(n); if(R&&!PLACE){e.stopPropagation(); ouvreEau(R)}})}
 function showCard(it){eauFin();
   const f=it.f, n=nPlaces(it);
   const ph=PHP[it.p.id]; card.classList.toggle("ph",!!ph); card.classList.toggle("nph",!!f&&!ph); if(ph) for(const v of ["k","h"]) card.style.setProperty("--c"+v,(ph[0].match(new RegExp("--"+v+":([\\d.]+)"))||[,1])[1]);
